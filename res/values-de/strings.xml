@@ -51,8 +51,7 @@
   <string name="lang_tv">Sprache des TVs</string>
   <!-- Optionen des Startbildschirms -->
   <string name="opt_greeting">Begrüßung</string>
-  <string name="opt_greeting_help">„Guten Morgen“, „Guten Tag“ oder „Guten Abend“ oben links. Wird bei eingeschalteter Verknüpfungsleiste nicht angezeigt.</string>
-  <string name="opt_greeting_bar">nicht mit der Verknüpfungsleiste</string>
+  <string name="opt_greeting_help">„Guten Morgen“, „Guten Tag“ oder „Guten Abend“ oben links. Mit der oberen Leiste steht die Begrüßung unter der Uhr.</string>
   <string name="opt_date">Datum</string>
   <string name="opt_date_help">Unter der Begrüßung oder neben der Uhr, wenn die Verknüpfungsleiste an ist. Beide Formate folgen der Sprache des TVs.</string>
   <string name="set_firetv_help">Amazons Einstellungsseiten, die von hier aus geöffnet werden, etwa Netzwerk, Bluetooth und Anwendungen, sein vollständiges Einstellungsmenü und Einstellungsverknüpfungen für den Startbildschirm.</string>
@@ -665,7 +664,7 @@
   <string name="db_channels_t">Fire TV Channels</string>
   <string name="db_channels_n">Die kostenlose werbefinanzierte Senderzeile und der Live-Eingang.</string>
   <string name="db_livetab_t">Live-Tab und Programmführer</string>
-  <string name="db_livetab_n">Der Live-Tab, der Programmführer und der Live-TV-Player. Ausschalten entfernt alle drei und damit auch Homesteads Live-TV-Kachel.</string>
+  <string name="db_livetab_n">Der Live-Tab, der Programmführer und der Live-TV-Player. Ausschalten entfernt alle drei und damit auch Homesteads Live-TV-Kachel. Auf manchen Fernsehern brauchen auch die HDMI-Eingänge ihn: Ohne ihn zeigen sie ein schwarzes Bild.</string>
   <string name="db_matter_t">Matter-Smart-Home-Hub</string>
   <string name="db_matter_n">Ermöglicht dem TV, als Matter-Smart-Home-Steuerung zu dienen.</string>
   <string name="db_ffsprov_t">Frustration-Free Setup (FFS)</string>
@@ -797,4 +796,14 @@
   <string name="set_apps_one">Apps in einer Zeile</string>
   <string name="set_apps_one_help">TV-Apps und die übrigen Apps zusammen in einem Raster, als eine Liste sortiert. Die übrigen Apps bekommen breite Kacheln aus ihren Symbolen.</string>
   <string name="ro_in_apps">in Anwendungen</string>
+
+  <!-- Videoeingänge umbenennen -->
+  <string name="tm_rename">Umbenennen</string>
+  <string name="tm_rename_help">Geben Sie diesem Videoeingang einen eigenen Namen (zum Beispiel PlayStation, TV-Box oder PC).</string>
+  <string name="tm_rename_hint">Eigener Name (z. B. PlayStation)</string>
+  <string name="tm_rename_save">Namen speichern</string>
+  <string name="tm_rename_reset">Zurück zum ursprünglichen Namen</string>
+  <string name="tm_rename_presets">Namensvorschläge</string>
+  <string name="tm_preset_tvbox">TV-Box</string>
+  <string name="tm_preset_soundbar">Soundbar</string>
 </resources>

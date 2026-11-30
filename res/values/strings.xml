@@ -51,8 +51,7 @@
   <string name="lang_tv">TV language</string>
   <!-- Home screen options -->
   <string name="opt_greeting">Greeting</string>
-  <string name="opt_greeting_help">\"Good morning\", \"Good afternoon\" or \"Good evening\" at the top left. Not shown while the shortcuts bar is on.</string>
-  <string name="opt_greeting_bar">not with the shortcuts bar</string>
+  <string name="opt_greeting_help">\"Good morning\", \"Good afternoon\" or \"Good evening\" at the top left. With the top bar, it sits under the clock.</string>
   <string name="opt_date">Date</string>
   <string name="opt_date_help">Under the greeting, or next to the clock when the shortcuts bar is on. Both formats follow the TV\'s language.</string>
   <string name="set_firetv_help">Amazon\'s settings screens that open from here, such as network, Bluetooth and applications, its full settings menu, and settings shortcuts for the home screen.</string>
@@ -665,7 +664,7 @@
   <string name="db_channels_t">Fire TV Channels</string>
   <string name="db_channels_n">The free ad-supported channels row and the Live input.</string>
   <string name="db_livetab_t">Live tab and guide</string>
-  <string name="db_livetab_n">The Live tab, the channel guide and the Live TV player. Switching it off removes all three, and Homestead\'s Live TV tile with them.</string>
+  <string name="db_livetab_n">The Live tab, the channel guide and the Live TV player. Switching it off removes all three, and Homestead\'s Live TV tile with them. On some TVs the HDMI inputs need it too: without it they show a black screen.</string>
   <string name="db_matter_t">Matter smart-home hub</string>
   <string name="db_matter_n">Lets the TV act as a Matter smart-home controller.</string>
   <string name="db_ffsprov_t">Frustration-Free Setup provisioning</string>
@@ -803,7 +802,7 @@
   <string name="tm_rename_help">Give this video input a custom name (such as PlayStation, TV Box, or PC).</string>
   <string name="tm_rename_hint">Custom name (e.g. PlayStation)</string>
   <string name="tm_rename_save">Save name</string>
-  <string name="tm_rename_reset">Reset to default</string>
+  <string name="tm_rename_reset">Back to the original name</string>
   <string name="tm_rename_presets">Quick names</string>
   <string name="tm_preset_tvbox">TV Box</string>
   <string name="tm_preset_soundbar">Soundbar</string>

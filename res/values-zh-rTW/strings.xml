@@ -51,8 +51,7 @@
   <string name="lang_tv">電視語言</string>
   <!-- Home screen options -->
   <string name="opt_greeting">問候語</string>
-  <string name="opt_greeting_help">左上角顯示「早安」、「午安」或「晚安」。啟用捷徑列時不顯示。</string>
-  <string name="opt_greeting_bar">不與捷徑列同時顯示</string>
+  <string name="opt_greeting_help">左上角顯示「早安」、「午安」或「晚安」。顯示頂部列時，會顯示在時鐘下方。</string>
   <string name="opt_date">日期</string>
   <string name="opt_date_help">位於問候語下方，或於啟用捷徑列時顯示在時鐘旁。兩種格式皆依循電視語言。</string>
   <string name="set_firetv_help">從此處開啟的 Amazon 設定畫面，例如網路、藍牙與應用程式、完整的設定選單，以及首頁螢幕的設定捷徑。</string>
@@ -665,7 +664,7 @@
   <string name="db_channels_t">Fire TV 頻道</string>
   <string name="db_channels_n">免費附帶廣告的頻道列與即時輸入訊號源。</string>
   <string name="db_livetab_t">「即時」分頁與電視節目表</string>
-  <string name="db_livetab_n">「即時」分頁、頻道指南與即時電視播放器。關閉它將同時移除此三項功能，Homestead 的「實況電視」圖塊亦會隨之移除。</string>
+  <string name="db_livetab_n">「即時」分頁、頻道指南與即時電視播放器。關閉它將同時移除此三項功能，Homestead 的「實況電視」圖塊亦會隨之移除。在部分電視上，HDMI 輸入也需要它：關閉後會顯示黑畫面。</string>
   <string name="db_matter_t">Matter 智慧家庭中心</string>
   <string name="db_matter_n">讓電視作為 Matter 智慧家庭控制器運作。</string>
   <string name="db_ffsprov_t">無障礙簡易設定配置佈署</string>
@@ -797,4 +796,14 @@
   <string name="set_apps_one">應用程式整合為一列</string>
   <string name="set_apps_one_help">電視應用程式與其他應用程式一同顯示於單一格線中，作為單一清單進行排序。其他應用程式將以其圖示製成寬圖塊顯示。</string>
   <string name="ro_in_apps">位於「應用程式」中</string>
+
+  <!-- 重新命名視訊輸入 -->
+  <string name="tm_rename">重新命名</string>
+  <string name="tm_rename_help">為此視訊輸入設定自訂名稱（例如 PlayStation、電視盒或 PC）。</string>
+  <string name="tm_rename_hint">自訂名稱（例如 PlayStation）</string>
+  <string name="tm_rename_save">儲存名稱</string>
+  <string name="tm_rename_reset">還原原始名稱</string>
+  <string name="tm_rename_presets">快速名稱</string>
+  <string name="tm_preset_tvbox">電視盒</string>
+  <string name="tm_preset_soundbar">聲霸</string>
 </resources>

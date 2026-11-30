@@ -48,8 +48,7 @@
   <string name="home_greet_afternoon">Bon après-midi</string>
   <string name="home_greet_evening">Bonsoir</string>
   <string name="opt_greeting">Salutation</string>
-  <string name="opt_greeting_help">« Bonjour », « Bon après-midi » ou « Bonsoir » en haut à gauche. Masquée quand la barre de raccourcis est activée.</string>
-  <string name="opt_greeting_bar">pas avec la barre de raccourcis</string>
+  <string name="opt_greeting_help">« Bonjour », « Bon après-midi » ou « Bonsoir » en haut à gauche. Avec la barre du haut, elle s\'affiche sous l\'horloge.</string>
   <string name="opt_date">Date</string>
   <string name="opt_date_help">Sous la salutation, ou à côté de l\'horloge quand la barre de raccourcis est activée. Les deux formats suivent la langue de la TV.</string>
   <string name="set_firetv_help">Les écrans de paramètres d\'Amazon qui s\'ouvrent d\'ici, comme le réseau, le Bluetooth et les applications, son menu complet de paramètres, et des raccourcis vers les paramètres sur l\'écran d\'accueil.</string>
@@ -661,7 +660,7 @@
   <string name="db_channels_t">Chaînes Fire TV</string>
   <string name="db_channels_n">La rangée de chaînes gratuites avec publicité et l\'entrée Direct.</string>
   <string name="db_livetab_t">Onglet Direct et guide</string>
-  <string name="db_livetab_n">L\'onglet Direct, le guide des chaînes et le lecteur TV en direct. Le désactiver retire les trois, et la tuile TV en direct de Homestead avec.</string>
+  <string name="db_livetab_n">L\'onglet Direct, le guide des chaînes et le lecteur TV en direct. Le désactiver retire les trois, et la tuile TV en direct de Homestead avec. Sur certains téléviseurs, les entrées HDMI en ont aussi besoin : sans lui, elles affichent un écran noir.</string>
   <string name="db_matter_t">Hub domotique Matter</string>
   <string name="db_matter_n">Permet à la TV de servir de contrôleur domotique Matter.</string>
   <string name="db_ffsprov_t">Provisionnement simplifié (FFS)</string>

@@ -300,12 +300,6 @@ public final class SettingsPanel {
             }
         });
         greet.setHelp(c.getString(R.string.opt_greeting_help));
-        if (Prefs.shortcutsPlace(c) == Prefs.SHORTCUTS_BAR && !Prefs.simpleMode(c)) {
-            // The bar takes the corner, so there is nothing for this switch to turn on.
-            greet.setValue(c.getString(R.string.opt_greeting_bar));
-            greet.setValueColor(0xFF7F8FA0);
-            greet.cell.setEnabled(false);
-        }
 
         final Panel.Row date = p.addRow(c.getString(R.string.opt_date), dateLabel(c), null);
         date.cell.setOnClickListener(new View.OnClickListener() {

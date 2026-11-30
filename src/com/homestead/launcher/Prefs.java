@@ -331,8 +331,8 @@ public final class Prefs {
     public static final int DESIGN_DOCK = 1;
     public static int design(Context c) { return sp(c).getInt("home_design", DESIGN_CLASSIC); }
     public static void setDesign(Context c, int v) { sp(c).edit().putInt("home_design", v).apply(); }
-    /** The dock layout is what the home screen draws: Dock chosen, and not Simple mode. */
-    public static boolean dockLayout(Context c) { return design(c) == DESIGN_DOCK && !simpleMode(c); }
+    /** The dock layout is what the home screen draws: Dock chosen, with or without Simple mode. */
+    public static boolean dockLayout(Context c) { return design(c) == DESIGN_DOCK; }
 
     /** The dock's tile size, 0 (small) to 3 (extra large); medium by default. */
     public static int dockSize(Context c) {

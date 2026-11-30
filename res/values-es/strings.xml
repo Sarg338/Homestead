@@ -46,8 +46,7 @@
     <string name="home_greet_evening">Buenas noches</string>
     <string name="lang_tv">Idioma del televisor</string>
     <string name="opt_greeting">Saludo</string>
-    <string name="opt_greeting_help">«Buenos días», «Buenas tardes» o «Buenas noches» en la esquina superior izquierda. No se muestra mientras la barra de accesos directos está activada.</string>
-    <string name="opt_greeting_bar">no disponible con la barra de accesos directos</string>
+    <string name="opt_greeting_help">«Buenos días», «Buenas tardes» o «Buenas noches» en la esquina superior izquierda. Con la barra superior, aparece debajo del reloj.</string>
     <string name="opt_date">Fecha</string>
     <string name="opt_date_help">Bajo el saludo o junto al reloj cuando la barra de accesos directos está activada. Ambos formatos siguen el idioma del televisor.</string>
     <string name="set_firetv_help">Las pantallas de ajustes de Amazon que se abren desde aquí, como red, Bluetooth y aplicaciones, su menú completo de ajustes y los accesos directos a ajustes para la pantalla de inicio.</string>
@@ -636,7 +635,7 @@
     <string name="db_channels_t">Fire TV Channels</string>
     <string name="db_channels_n">La fila de canales gratuitos con anuncios y la entrada En directo.</string>
     <string name="db_livetab_t">Pestaña En directo y guía</string>
-    <string name="db_livetab_n">La pestaña En directo, la guía de canales y el reproductor de TV en directo. Desactivarlo elimina los tres y también el mosaico TV en directo de Homestead.</string>
+    <string name="db_livetab_n">La pestaña En directo, la guía de canales y el reproductor de TV en directo. Desactivarlo elimina los tres y también el mosaico TV en directo de Homestead. En algunos televisores las entradas HDMI también lo necesitan: sin él muestran una pantalla negra.</string>
     <string name="db_matter_t">Centro de hogar inteligente Matter</string>
     <string name="db_matter_n">Permite que el televisor actúe como controlador de hogar inteligente Matter.</string>
     <string name="db_ffsprov_t">Aprovisionamiento de Frustration-Free Setup</string>
@@ -758,4 +757,14 @@
     <string name="set_apps_one">Apps en una sola fila</string>
     <string name="set_apps_one_help">Las apps para TV y las demás aparecen juntas en una cuadrícula, ordenadas como una sola lista. Las demás apps usan mosaicos anchos creados a partir de sus iconos.</string>
     <string name="ro_in_apps">en Apps</string>
+
+    <!-- Renombrar entradas de vídeo -->
+    <string name="tm_rename">Renombrar</string>
+    <string name="tm_rename_help">Dale a esta entrada de vídeo un nombre propio (por ejemplo, PlayStation, TV Box o PC).</string>
+    <string name="tm_rename_hint">Nombre personalizado (p. ej., PlayStation)</string>
+    <string name="tm_rename_save">Guardar nombre</string>
+    <string name="tm_rename_reset">Volver al nombre original</string>
+    <string name="tm_rename_presets">Nombres rápidos</string>
+    <string name="tm_preset_tvbox">TV Box</string>
+    <string name="tm_preset_soundbar">Barra de sonido</string>
 </resources>

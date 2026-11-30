@@ -289,11 +289,36 @@ public class Panel {
         e.setFocusable(true);
         e.setFocusableInTouchMode(true);
         e.setPadding(dp(16), dp(12), dp(16), dp(12));
-        GradientDrawable bg = new GradientDrawable();
+        final GradientDrawable bg = new GradientDrawable();
         bg.setColor(ROW_BG);
         bg.setCornerRadius(dp(10));
         bg.setStroke(dp(1), 0x33FFFFFF);
         e.setBackground(bg);
+        // A field has no row highlight, so its rim shows where the focus is.
+        e.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            public void onFocusChange(View v, boolean has) {
+                bg.setStroke(dp(has ? 2 : 1), has ? FOCUS_BG : 0x33FFFFFF);
+            }
+        });
+        // Up and Down are for the rows around the field, not for its one line of text: left
+        // to the field, Down on a Fire TV remote never got out of it.
+        final EditText field = e;
+        e.setOnKeyListener(new View.OnKeyListener() {
+            public boolean onKey(View v, int code, android.view.KeyEvent ev) {
+                if (code != android.view.KeyEvent.KEYCODE_DPAD_DOWN
+                        && code != android.view.KeyEvent.KEYCODE_DPAD_UP) return false;
+                if (ev.getAction() == android.view.KeyEvent.ACTION_DOWN) {
+                    int at = column.indexOfChild(field);
+                    int step = code == android.view.KeyEvent.KEYCODE_DPAD_DOWN ? 1 : -1;
+                    for (int i = at + step; i >= 0 && i < column.getChildCount(); i += step) {
+                        View next = column.getChildAt(i);
+                        if (next.getVisibility() == View.VISIBLE && next.isFocusable()
+                                && next.isEnabled() && next.requestFocus()) break;
+                    }
+                }
+                return true;
+            }
+        });
         column.addView(e, lp(dp(2), dp(10)));
         lastRow = null;
         return e;

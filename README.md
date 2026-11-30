@@ -47,6 +47,8 @@ they are under Settings → Home screen → Design, and Settings → Background.
   you want first: press MENU on a tile (or hold Select) for its menu, then **Pin to front**
   or **Move**. Pinned tiles lead their row in the order you set; the rest follow the sort.
 - **Hide anything** you do not want to see, from the same menu.
+- **Rename an input** from the same menu, so HDMI 1 can read PlayStation. The tile keeps
+  its place and its icon.
 - **Pick a background** in Settings: the blue gradient, a few darker ones, plain black for
   OLED screens and night viewing, eight built-in **landscapes** (four drawn, four photos),
   [your own photo](#your-own-background-photo), or Bing's image of the day. Bing is optional,
@@ -250,6 +252,8 @@ the TV is for someone who just wants to watch it, such as a parent or grandparen
   Amazon Fire TV remote has a Menu button; a TV's own remote may not send it.
 - **Menu and holding Select no longer hide tiles,** so nothing disappears by accident.
   Hide what you want before you switch it on, or open Settings to change it later.
+- **The design you chose stays.** With Dock, the bar at the top keeps its clock and date
+  and loses its buttons.
 - **No update pop-ups.** Homestead does not check for updates by itself; use *Check for
   updates* in Settings when you visit.
 - **When turned on during setup, it switches off Debloat's safe list** (what the *Switch off

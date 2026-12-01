@@ -767,4 +767,31 @@
     <string name="tm_rename_presets">Nombres rápidos</string>
     <string name="tm_preset_tvbox">TV Box</string>
     <string name="tm_preset_soundbar">Barra de sonido</string>
+
+    <!-- Fondo del tiempo en directo -->
+    <string name="bg_animated">Animados</string>
+    <string name="bg_anim_weather">Tiempo en directo</string>
+    <string name="bg_anim_weather_help">Un paisaje que sigue el tiempo que hace fuera: día o noche, lluvia, nieve, niebla y tormentas. El tiempo viene de Open-Meteo, para el lugar indicado en Ubicación del tiempo.</string>
+    <string name="weather_location">Ubicación del tiempo</string>
+    <string name="weather_location_help">El lugar que muestra Tiempo en directo. No se consulta nada hasta que escribas una ciudad o actives la ubicación automática.</string>
+    <string name="weather_status">Tiempo actual</string>
+    <string name="weather_status_help">Selecciona para volver a consultar el tiempo ahora.</string>
+    <string name="weather_city">Ciudad</string>
+    <string name="weather_city_help">La ciudad cuyo tiempo se muestra. Su nombre se envía a Open-Meteo para encontrarla.</string>
+    <string name="weather_auto">Ubicación automática</string>
+    <string name="weather_auto_help">Desactivada hasta que la actives. Activada, Homestead pregunta a geojs.io en qué localidad está tu dirección de Internet, y usa la ciudad de arriba solo si eso falla.</string>
+    <string name="weather_auto_on">automática</string>
+    <string name="weather_auto_city">auto (%1$s)</string>
+    <string name="weather_city_hint">Nombre de la ciudad (por ejemplo, Sevilla)</string>
+    <string name="weather_city_save">Guardar ciudad</string>
+    <string name="weather_city_clear">Borrar</string>
+    <string name="weather_none">sin definir</string>
+    <string name="weather_loading">actualizando\u2026</string>
+    <string name="weather_failed">no disponible</string>
+    <string name="weather_cond_clear">Despejado</string>
+    <string name="weather_cond_cloudy">Nublado</string>
+    <string name="weather_cond_fog">Niebla</string>
+    <string name="weather_cond_rain">Lluvia</string>
+    <string name="weather_cond_snow">Nieve</string>
+    <string name="weather_cond_storm">Tormenta</string>
 </resources>

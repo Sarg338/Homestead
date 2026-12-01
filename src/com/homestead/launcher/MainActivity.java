@@ -35,7 +35,7 @@ public class MainActivity extends Activity implements HomeGrid.Listener {
     private boolean receiversOn = false;
 
     private final BroadcastReceiver tick = new BroadcastReceiver() {
-        public void onReceive(Context c, Intent i) { if (home != null) home.updateClock(); }
+        public void onReceive(Context c, Intent i) { if (home != null) home.minuteTick(); }
     };
 
     public static void open(Context c) {
@@ -104,6 +104,11 @@ public class MainActivity extends Activity implements HomeGrid.Listener {
     /** Called by the service after it reloads the shared model. */
     void rebuildGrid() {
         if (home != null) home.rebuild();
+    }
+
+    /** After a change of language: the weather label on the background is text too. */
+    void repaintBackground() {
+        if (home != null) home.applyBackground();
     }
 
     /** Called by the service just before the overlay lifts, so late D-pad moves survive. */

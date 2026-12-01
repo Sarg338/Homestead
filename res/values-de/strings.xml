@@ -806,4 +806,31 @@
   <string name="tm_rename_presets">Namensvorschläge</string>
   <string name="tm_preset_tvbox">TV-Box</string>
   <string name="tm_preset_soundbar">Soundbar</string>
+
+  <!-- Live-Wetter-Hintergrund -->
+  <string name="bg_animated">Animiert</string>
+  <string name="bg_anim_weather">Live-Wetter</string>
+  <string name="bg_anim_weather_help">Eine Landschaft, die dem Wetter draußen folgt: Tag oder Nacht, Regen, Schnee, Nebel und Gewitter. Das Wetter kommt von Open-Meteo, für den unter Wetterort festgelegten Ort.</string>
+  <string name="weather_location">Wetterort</string>
+  <string name="weather_location_help">Der Ort, den Live-Wetter zeigt. Es wird nichts abgefragt, bis Sie eine Stadt eingeben oder den automatischen Standort einschalten.</string>
+  <string name="weather_status">Aktuelles Wetter</string>
+  <string name="weather_status_help">Auswählen, um das Wetter jetzt neu abzurufen.</string>
+  <string name="weather_city">Stadt</string>
+  <string name="weather_city_help">Die Stadt, deren Wetter gezeigt wird. Ihr Name wird an Open-Meteo gesendet, um sie zu finden.</string>
+  <string name="weather_auto">Automatischer Standort</string>
+  <string name="weather_auto_help">Aus, bis Sie ihn einschalten. Eingeschaltet fragt Homestead bei geojs.io, in welchem Ort Ihre Internetadresse liegt, und nutzt die Stadt oben nur, wenn das fehlschlägt.</string>
+  <string name="weather_auto_on">automatisch</string>
+  <string name="weather_auto_city">auto (%1$s)</string>
+  <string name="weather_city_hint">Name der Stadt (zum Beispiel Hamburg)</string>
+  <string name="weather_city_save">Stadt speichern</string>
+  <string name="weather_city_clear">Löschen</string>
+  <string name="weather_none">nicht festgelegt</string>
+  <string name="weather_loading">wird aktualisiert\u2026</string>
+  <string name="weather_failed">nicht verfügbar</string>
+  <string name="weather_cond_clear">Klar</string>
+  <string name="weather_cond_cloudy">Bewölkt</string>
+  <string name="weather_cond_fog">Nebel</string>
+  <string name="weather_cond_rain">Regen</string>
+  <string name="weather_cond_snow">Schnee</string>
+  <string name="weather_cond_storm">Gewitter</string>
 </resources>

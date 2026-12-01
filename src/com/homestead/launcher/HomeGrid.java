@@ -362,6 +362,24 @@ public class HomeGrid implements SettingsPanel.Host {
         clp.rightMargin = dp(33 - 6);
         root.addView(topBar, clp);
 
+        weatherBadge = new TextView(c);
+        weatherBadge.setTextColor(Color.WHITE);
+        weatherBadge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        weatherBadge.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        weatherBadge.setPadding(dp(14), dp(6), dp(14), dp(6));
+        weatherBadge.setVisibility(View.GONE);
+        GradientDrawable wbg = new GradientDrawable();
+        wbg.setColor(0x780A101C);
+        wbg.setCornerRadius(dp(20));
+        wbg.setStroke(Math.max(1, dp(1)), 0x33FFFFFF);
+        // No elevation: a settings panel opened over the home screen covers it.
+        weatherBadge.setBackground(wbg);
+        FrameLayout.LayoutParams wlp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        wlp.topMargin = dp(10);
+        root.addView(weatherBadge, wlp);
+
         head = new LinearLayout(c);
         head.setOrientation(LinearLayout.VERTICAL);
         greet = new TextView(c);
@@ -390,6 +408,8 @@ public class HomeGrid implements SettingsPanel.Host {
     private Backgrounds.Preset look;
     /** What is painted now, so an unchanged setting costs only a file stat. */
     private String painted;
+    /** Live weather: the place, temperature and condition, top centre. */
+    private TextView weatherBadge;
 
     /**
      * Read the background setting and repaint what depends on it. Cheap; no rebuild. A
@@ -399,11 +419,27 @@ public class HomeGrid implements SettingsPanel.Host {
         BingWallpaper.refresh(ctx, false, new Runnable() {
             public void run() { applyBackground(); }
         });
+        WeatherService.refresh(ctx, false, new Runnable() {
+            public void run() { applyBackground(); }
+        });
         Backgrounds.Preset p = Backgrounds.current(ctx);
         Bitmap photo = null;
         String state = p.name;
         String id = Backgrounds.currentId(ctx);
-        if (Backgrounds.isLandscape(id)) {
+        boolean animated = Backgrounds.isAnimated(id);
+        String badge = null;
+        if (animated) {
+            Backgrounds.drop();
+            int version = WeatherService.version();
+            WeatherService.State now = WeatherService.current(ctx);
+            if (WeatherService.ID.equals(id) && now.valid) {
+                badge = (now.city.isEmpty() ? "" : now.city + "  •  ")
+                        + WeatherService.tempLabel(now.tempC) + "  •  "
+                        + ctx.getString(WeatherService.conditionLabelRes(now.weatherCode));
+            }
+            // The label is part of the state, so a change of language repaints it.
+            state = "anim|" + id + "|" + version + "|" + badge;
+        } else if (Backgrounds.isLandscape(id)) {
             // A shipped landscape: read from the assets, cached and dimmed like the photo.
             String file = Backgrounds.landscapeFile(ctx, id);
             String key = Backgrounds.assetKey(file);
@@ -438,8 +474,19 @@ public class HomeGrid implements SettingsPanel.Host {
         look = p;
         // The glow belongs to the colour presets; over a picture it only tints it.
         if (dock) setGlow(focusedAccent);
-        root.setBackground(photo != null ? Backgrounds.photoDrawable(ctx, photo)
-                : Backgrounds.drawable(p));
+        if (animated) {
+            if (badge != null) {
+                weatherBadge.setText(badge);
+                weatherBadge.setVisibility(View.VISIBLE);
+            } else {
+                weatherBadge.setVisibility(View.GONE);
+            }
+            root.setBackground(Backgrounds.animatedDrawable(ctx, id));
+        } else {
+            weatherBadge.setVisibility(View.GONE);
+            root.setBackground(photo != null ? Backgrounds.photoDrawable(ctx, photo)
+                    : Backgrounds.drawable(p));
+        }
         paintText(clock);
         paintText(greet);
         paintText(date);
@@ -468,6 +515,20 @@ public class HomeGrid implements SettingsPanel.Host {
     private int dp(int v) { return AppModel.dp(ctx, v); }
 
     // ---------------------------------------------------------------- public API
+
+    /**
+     * Once a minute while the home screen is in front. Live weather asks again here, so a
+     * home screen left open follows rain starting or night falling; the weather service
+     * itself holds that to one request every half hour.
+     */
+    public void minuteTick() {
+        updateClock();
+        if (WeatherService.chosen(ctx)) {
+            WeatherService.refresh(ctx, false, new Runnable() {
+                public void run() { applyBackground(); }
+            });
+        }
+    }
 
     public void updateClock() {
         updateHead();
@@ -2370,7 +2431,10 @@ public class HomeGrid implements SettingsPanel.Host {
         // Live TV first: inputs go a quiet grey so only the Live TV tile stands out, and
         // app labels get larger and brighter.
         boolean tvFirst = liveTvFirst();
-        if (dock) card.setColor(look == Backgrounds.PHOTO_LOOK ? 0xA61B1E24 : DOCK_CARD_COLOR);
+        if (dock) {
+            card.setColor(look == Backgrounds.PHOTO_LOOK ? 0xA61B1E24 : DOCK_CARD_COLOR);
+            if (look == Backgrounds.PHOTO_LOOK) cell.setOutlineProvider(null);
+        }
         else if (textTile) card.setColor(tvFirst ? 0xFF2A333D : 0xFF0E5A63);
         else card.setColor(0xFF033058);
         cell.setBackground(card);

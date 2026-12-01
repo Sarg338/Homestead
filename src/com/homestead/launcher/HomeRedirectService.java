@@ -166,12 +166,14 @@ public class HomeRedirectService extends AccessibilityService {
         HomeRedirectService s = instance;
         if (s != null) {
             Lang.apply(s);
-            if (s.home != null) s.home.rebuild();
+            // The weather label on the background is text too.
+            if (s.home != null) { s.home.applyBackground(); s.home.rebuild(); }
         }
         HomeWatchService.languageChanged();
         MainActivity a = (liveActivity == null) ? null : liveActivity.get();
         if (a != null) {
             Lang.apply(a);
+            a.repaintBackground();
             a.rebuildGrid();
         }
     }

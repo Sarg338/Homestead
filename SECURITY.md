@@ -9,7 +9,7 @@ are.
 | Capability | Why | Notes |
 |---|---|---|
 | Accessibility service | The only way to learn the Home button was pressed | `canRetrieveWindowContent="false"`, no key filtering, no package filter. It receives *which app came to the foreground* and nothing else. |
-| `INTERNET` | The on-device ADB client, update check and optional Bing wallpaper | Three uses, all listed under *What goes over the network* below. Nothing is uploaded and there are no analytics. |
+| `INTERNET` | The on-device ADB client, update check, optional Bing wallpaper and optional Live weather | Four uses, all listed under *What goes over the network* below. Nothing is uploaded and there are no analytics. |
 | `WRITE_SECURE_SETTINGS` | Optional. TV Health applies animation-scale and ad-tracking settings | Declared but not held unless you grant it with `pm grant` (or the on-device tunnel grants it). Without it those pages are read-only and show the command instead. |
 | `READ_LOGS` | Optional. Lets Homestead cover Amazon's home screen before it appears, and makes Home work while Amazon's home screen is showing | Declared but not held unless you grant it with `pm grant` (setup does this over the tunnel). See *The system log* below. |
 | `SYSTEM_ALERT_WINDOW` | Fallback only | The overlay normally uses `TYPE_ACCESSIBILITY_OVERLAY`, which needs no permission. Declared for devices that refuse that window type. |
@@ -42,6 +42,16 @@ The app has exactly three network behaviours, and no others:
   limits the metadata to 256 KB and the image to 16 MB, verifies that it is a usable image,
   then replaces a separate app-private cache. A failed response keeps the previous cache.
   Apart from that region code, no photo, identifier or other TV information is uploaded.
+- **Optional Live weather.** Only after you choose *Live weather* in Background and give it
+  a place. With a city typed under *Weather location*, Homestead sends that city's name to
+  `geocoding-api.open-meteo.com` to find its coordinates, then asks `api.open-meteo.com`
+  for the current temperature, weather code and day or night at those coordinates. It asks
+  again when the home screen opens and the last answer is older than 30 minutes. *Automatic
+  location* is off unless you switch it on; when on, Homestead first asks `get.geojs.io`
+  for the approximate town of your internet address, which that service sees as it does for
+  any request, and uses the typed city only if that fails. With no city and automatic
+  location off, no weather request is made. All three are unauthenticated HTTPS requests,
+  to those hosts only, with answers limited to 128 KB.
 
 There is no telemetry, no crash reporting and no analytics of any kind.
 

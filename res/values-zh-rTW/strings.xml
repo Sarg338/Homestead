@@ -806,4 +806,31 @@
   <string name="tm_rename_presets">快速名稱</string>
   <string name="tm_preset_tvbox">電視盒</string>
   <string name="tm_preset_soundbar">聲霸</string>
+
+  <!-- 即時天氣背景 -->
+  <string name="bg_animated">動態</string>
+  <string name="bg_anim_weather">即時天氣</string>
+  <string name="bg_anim_weather_help">隨戶外天氣變化的風景：白天或夜晚、雨、雪、霧和雷雨。天氣資料來自 Open-Meteo，地點為「天氣地點」中設定的位置。</string>
+  <string name="weather_location">天氣地點</string>
+  <string name="weather_location_help">即時天氣顯示的地點。在您輸入城市或開啟自動定位之前，不會查詢任何資料。</string>
+  <string name="weather_status">目前天氣</string>
+  <string name="weather_status_help">選取即可立即重新取得天氣。</string>
+  <string name="weather_city">城市</string>
+  <string name="weather_city_help">顯示其天氣的城市。城市名稱會傳送至 Open-Meteo 以進行查詢。</string>
+  <string name="weather_auto">自動定位</string>
+  <string name="weather_auto_help">預設關閉，需由您開啟。開啟後，Homestead 會向 geojs.io 查詢您的網際網路位址所在的城鎮，只有在查詢失敗時才使用上方的城市。</string>
+  <string name="weather_auto_on">自動</string>
+  <string name="weather_auto_city">自動（%1$s）</string>
+  <string name="weather_city_hint">城市名稱（例如台北）</string>
+  <string name="weather_city_save">儲存城市</string>
+  <string name="weather_city_clear">清除</string>
+  <string name="weather_none">未設定</string>
+  <string name="weather_loading">更新中\u2026</string>
+  <string name="weather_failed">無法取得</string>
+  <string name="weather_cond_clear">晴朗</string>
+  <string name="weather_cond_cloudy">多雲</string>
+  <string name="weather_cond_fog">霧</string>
+  <string name="weather_cond_rain">雨</string>
+  <string name="weather_cond_snow">雪</string>
+  <string name="weather_cond_storm">雷雨</string>
 </resources>

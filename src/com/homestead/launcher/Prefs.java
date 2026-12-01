@@ -41,6 +41,8 @@ public final class Prefs {
     private static final String K_BACKGROUND = "background";
     private static final String K_BACKGROUND_ID = "background_id";
     private static final String K_BING_MARKET = "bing_market";
+    private static final String K_WEATHER_AUTO = "weather_auto";
+    private static final String K_WEATHER_CITY = "weather_city";
     private static final String K_PHOTO_DIM = "photo_dim";
     private static final String K_SHARED_PHOTO = "shared_photo_adopted";
     private static final String K_ADB = "adb_enabled";
@@ -520,5 +522,19 @@ public final class Prefs {
         if (v.isEmpty()) e.remove(key);
         else e.putString(key, v);
         e.apply();
+    }
+
+    // ---------------------------------------------------------------- weather
+
+    /** Estimate the place from the internet address. Off until the user turns it on. */
+    public static boolean weatherAuto(Context c) { return sp(c).getBoolean(K_WEATHER_AUTO, false); }
+    public static void setWeatherAuto(Context c, boolean v) {
+        sp(c).edit().putBoolean(K_WEATHER_AUTO, v).apply();
+    }
+
+    /** The city typed for Live weather; empty when none. */
+    public static String weatherCity(Context c) { return sp(c).getString(K_WEATHER_CITY, ""); }
+    public static void setWeatherCity(Context c, String v) {
+        sp(c).edit().putString(K_WEATHER_CITY, v == null ? "" : v.trim()).apply();
     }
 }

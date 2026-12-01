@@ -806,4 +806,31 @@
   <string name="tm_rename_presets">Quick names</string>
   <string name="tm_preset_tvbox">TV Box</string>
   <string name="tm_preset_soundbar">Soundbar</string>
+
+  <!-- Live weather background -->
+  <string name="bg_animated">Animated</string>
+  <string name="bg_anim_weather">Live weather</string>
+  <string name="bg_anim_weather_help">A landscape that follows the weather outside: day or night, rain, snow, fog and storms. The weather comes from Open-Meteo, for the place set under Weather location.</string>
+  <string name="weather_location">Weather location</string>
+  <string name="weather_location_help">The place Live weather shows. Nothing is looked up until you type a city or turn automatic location on.</string>
+  <string name="weather_status">Current weather</string>
+  <string name="weather_status_help">Select to fetch the weather again now.</string>
+  <string name="weather_city">City</string>
+  <string name="weather_city_help">The city whose weather is shown. Its name is sent to Open-Meteo to find it.</string>
+  <string name="weather_auto">Automatic location</string>
+  <string name="weather_auto_help">Off unless you turn it on. When on, Homestead asks geojs.io which town your internet address is in, and uses the city above only if that fails.</string>
+  <string name="weather_auto_on">automatic</string>
+  <string name="weather_auto_city">auto (%1$s)</string>
+  <string name="weather_city_hint">City name (for example Chicago)</string>
+  <string name="weather_city_save">Save city</string>
+  <string name="weather_city_clear">Clear</string>
+  <string name="weather_none">not set</string>
+  <string name="weather_loading">updating\u2026</string>
+  <string name="weather_failed">unavailable</string>
+  <string name="weather_cond_clear">Clear</string>
+  <string name="weather_cond_cloudy">Cloudy</string>
+  <string name="weather_cond_fog">Fog</string>
+  <string name="weather_cond_rain">Rain</string>
+  <string name="weather_cond_snow">Snow</string>
+  <string name="weather_cond_storm">Storm</string>
 </resources>

@@ -802,4 +802,32 @@
   <string name="tm_rename_presets">Noms rapides</string>
   <string name="tm_preset_tvbox">Box TV</string>
   <string name="tm_preset_soundbar">Barre de son</string>
+  <!-- Fonds d'écran animés et météo en direct -->
+
+  <!-- Fond météo en direct -->
+  <string name="bg_animated">Fonds animés</string>
+  <string name="bg_anim_weather">Météo en direct</string>
+  <string name="bg_anim_weather_help">Un paysage qui suit la météo extérieure : jour ou nuit, pluie, neige, brouillard et orage. La météo vient d\'Open-Meteo, pour le lieu défini dans Localisation météo.</string>
+  <string name="weather_location">Localisation météo</string>
+  <string name="weather_location_help">Le lieu affiché par Météo en direct. Rien n\'est recherché tant que vous n\'avez pas saisi une ville ou activé la localisation automatique.</string>
+  <string name="weather_status">Météo actuelle</string>
+  <string name="weather_status_help">Sélectionnez pour actualiser la météo maintenant.</string>
+  <string name="weather_city">Ville</string>
+  <string name="weather_city_help">La ville dont la météo est affichée. Son nom est envoyé à Open-Meteo pour la trouver.</string>
+  <string name="weather_auto">Localisation automatique</string>
+  <string name="weather_auto_help">Désactivée tant que vous ne l\'activez pas. Activée, Homestead demande à geojs.io dans quelle ville se trouve votre adresse Internet, et n\'utilise la ville ci-dessus que si cela échoue.</string>
+  <string name="weather_auto_on">automatique</string>
+  <string name="weather_auto_city">auto (%1$s)</string>
+  <string name="weather_city_hint">Nom de la ville (par exemple Lyon)</string>
+  <string name="weather_city_save">Enregistrer la ville</string>
+  <string name="weather_city_clear">Effacer</string>
+  <string name="weather_none">non définie</string>
+  <string name="weather_loading">mise à jour\u2026</string>
+  <string name="weather_failed">indisponible</string>
+  <string name="weather_cond_clear">Dégagé</string>
+  <string name="weather_cond_cloudy">Nuageux</string>
+  <string name="weather_cond_fog">Brouillard</string>
+  <string name="weather_cond_rain">Pluie</string>
+  <string name="weather_cond_snow">Neige</string>
+  <string name="weather_cond_storm">Orage</string>
 </resources>

@@ -336,12 +336,22 @@ public final class Prefs {
     /** The dock layout is what the home screen draws: Dock chosen, with or without Simple mode. */
     public static boolean dockLayout(Context c) { return design(c) == DESIGN_DOCK; }
 
-    /** The dock's tile size, 0 (small) to 3 (extra large); medium by default. */
-    public static int dockSize(Context c) {
-        int n = sp(c).getInt("dock_size", 1);
-        return (n < 0 || n > 3) ? 1 : n;
+    public static final int DOCK_TILES_MIN = 2, DOCK_TILES_MAX = 8;
+
+    /**
+     * How many tiles the dock holds, 2 to 8; 4 by default. Until 2.10 this was a size, small
+     * to extra large, which held 5, 4, 3 and 2 tiles: a size chosen then becomes that number.
+     */
+    public static int dockTiles(Context c) {
+        SharedPreferences p = sp(c);
+        int n = p.getInt("dock_tiles", 0);
+        if (n == 0) {
+            int size = p.getInt("dock_size", 1);
+            n = (size < 0 || size > 3) ? 4 : 5 - size;
+        }
+        return n < DOCK_TILES_MIN ? DOCK_TILES_MIN : n > DOCK_TILES_MAX ? DOCK_TILES_MAX : n;
     }
-    public static void setDockSize(Context c, int v) { sp(c).edit().putInt("dock_size", v).apply(); }
+    public static void setDockTiles(Context c, int v) { sp(c).edit().putInt("dock_tiles", v).apply(); }
 
     /**
      * The Fire TV settings shortcuts: off, a row on the home screen (placed among the other

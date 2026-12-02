@@ -65,12 +65,8 @@
   <string name="opt_design_help">Klassisch: die Bereiche, jeder unter seiner Überschrift. Dock: die ersten Ihrer TV-Apps in ihrer Sortierreihenfolge auf einem Band unten auf dem ersten Bildschirm, mit einem Leuchten in der Farbe der gewählten App, alles andere in einem Raster darunter in der unter Zeilenreihenfolge gewählten Reihenfolge, und Uhr und Einstellungen in einer Leiste oben.</string>
   <string name="opt_design_classic">Klassisch</string>
   <string name="opt_design_dock">Dock</string>
-  <string name="opt_dock_size">Dockgröße</string>
-  <string name="opt_dock_size_help">Wie groß die Kacheln im Dock sind. Bei den größeren Größen passen weniger hinein.</string>
-  <string name="opt_dock_s">Klein</string>
-  <string name="opt_dock_m">Mittel</string>
-  <string name="opt_dock_l">Groß</string>
-  <string name="opt_dock_xl">Sehr groß</string>
+  <string name="opt_dock_tiles">Kacheln im Dock</string>
+  <string name="opt_dock_tiles_help">Wie viele Kacheln das Dock fasst, von 2 bis 8. Je weniger, desto größer.</string>
 
   <!-- Einstellungen -->
   <string name="set_title">Einstellungen</string>

@@ -82,8 +82,10 @@ public class HomeGrid implements SettingsPanel.Host {
 
     // The dock design (PR #27): the first TV apps on a translucent band at the bottom of the
     // first screen, one grid below it, a glow in the focused banner's colour, a springier focus.
-    /** Dock tile height per Prefs.dockSize; the tiles are 16:9. */
-    private static final int[] DOCK_H_DP = { 88, 112, 136, 160 };
+    /** The tallest a dock tile gets, with two or three in the dock; the tiles are 16:9. */
+    private static final int DOCK_MAX_H_DP = 160;
+    /** Below this height the Live TV tile puts its icon beside its name, not above it. */
+    private static final int DOCK_TIGHT_H_DP = 76;
     private static final int DOCK_PAD_DP = 14;
     private static final int DOCK_BOTTOM_DP = 26;
     private static final int DOCK_BAND_COLOR = 0x24FFFFFF;
@@ -1374,19 +1376,37 @@ public class HomeGrid implements SettingsPanel.Host {
     }
 
     /**
-     * How many TV apps the dock holds at the chosen size: as many as fit the screen's width,
-     * beside the Live TV tile when that comes first (one and a half tiles wide), and at least
-     * one without it. The band still scrolls sideways, as a safety net for a narrower screen.
+     * How many TV apps the dock holds: the number chosen in Settings, less one when the Live
+     * TV tile comes first and takes a place.
      */
     private int dockCount(boolean featured) {
-        int h = dp(DOCK_H_DP[Prefs.dockSize(ctx)]);
-        int normalW = h * 16 / 9;
-        int widest = featured ? normalW * 3 / 2 : normalW;
-        int padH = Math.max(dp(DOCK_PAD_DP), Math.round(widest * (DOCK_FOCUS_SCALE - 1f) / 2f) + dp(2));
-        int avail = ctx.getResources().getDisplayMetrics().widthPixels - 2 * dp(MARGIN_DP) - 2 * padH;
-        if (featured) avail -= widest + dp(GAP_DP);
-        int n = (avail + dp(GAP_DP)) / (normalW + dp(GAP_DP));
-        return Math.max(featured ? 0 : 1, n);
+        return Prefs.dockTiles(ctx) - (featured ? 1 : 0);
+    }
+
+    /**
+     * The dock tiles' height: the chosen number of tiles fills the screen's width, the Live TV
+     * tile counting one and a half, up to the tallest size. The room a focused tile grows
+     * into depends on the tile's width, so the size is settled in passes; an odd number of
+     * them ends on the side where the tiles fit.
+     */
+    private int dockTileH(boolean featured) {
+        int n = Prefs.dockTiles(ctx);
+        int max = dp(DOCK_MAX_H_DP);
+        int width = ctx.getResources().getDisplayMetrics().widthPixels - 2 * dp(MARGIN_DP);
+        int h = max;
+        for (int pass = 0; pass < 3; pass++) {
+            int normalW = h * 16 / 9;
+            int widest = featured ? normalW * 3 / 2 : normalW;
+            int avail = width - 2 * dockPadH(widest) - (n - 1) * dp(GAP_DP);
+            int w = featured ? avail * 2 / (2 * n + 1) : avail / n;
+            h = Math.min(max, w * 9 / 16);
+        }
+        return h;
+    }
+
+    /** Room at the band's ends for a focused tile's growth and its lifted shadow. */
+    private int dockPadH(int widest) {
+        return Math.max(dp(DOCK_PAD_DP), Math.round(widest * (DOCK_FOCUS_SCALE - 1f) / 2f) + dp(2));
     }
 
     /** The translucent band and its title line; pinned to the bottom when pin is set. */
@@ -1402,14 +1422,12 @@ public class HomeGrid implements SettingsPanel.Host {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tlp.bottomMargin = dp(10);
 
-        int h = dp(DOCK_H_DP[Prefs.dockSize(ctx)]);
+        int h = dockTileH(liveTv != null);
         int normalW = h * 16 / 9;
         int featuredW = normalW * 3 / 2;
         // Room inside the band for a focused tile's growth and its lifted shadow, which would
-        // otherwise be cut by the band's edge (the band clips, so tiles past its end are cut
-        // off cleanly at the larger sizes).
-        int widest = liveTv != null ? featuredW : normalW;
-        int padH = Math.max(dp(DOCK_PAD_DP), Math.round(widest * (DOCK_FOCUS_SCALE - 1f) / 2f) + dp(2));
+        // otherwise be cut by the band's edge.
+        int padH = dockPadH(liveTv != null ? featuredW : normalW);
         int padV = Math.round(h * (DOCK_FOCUS_SCALE - 1f) / 2f) + dp(DOCK_LIFT_DP) + dp(4);
         int bandH = h + 2 * padV;
 
@@ -1436,7 +1454,7 @@ public class HomeGrid implements SettingsPanel.Host {
         row.setClipToPadding(false);
         row.setPadding(padH, padV, padH, padV);
         if (liveTv != null) {
-            View cell = buildCard(liveTv);
+            View cell = buildCard(liveTv, h < dp(DOCK_TIGHT_H_DP));
             if (topTile == null) topTile = cell;
             dockCellKeys(cell, true, apps.isEmpty());
             row.addView(cell, new LinearLayout.LayoutParams(featuredW, h));
@@ -2424,6 +2442,11 @@ public class HomeGrid implements SettingsPanel.Host {
 
     /** An input, Amazon Home, or a non-TV app: icon + label on a card. */
     private View buildCard(AppModel.Item it) {
+        return buildCard(it, false);
+    }
+
+    /** tight: a short tile (the dock's Live TV tile with many tiles), one line of content. */
+    private View buildCard(AppModel.Item it, boolean tight) {
         FrameLayout cell = newCell(it);
         GradientDrawable card = new GradientDrawable();
         card.setCornerRadius(dp(8));
@@ -2441,26 +2464,29 @@ public class HomeGrid implements SettingsPanel.Host {
 
         if (textTile) {
             LinearLayout col = new LinearLayout(ctx);
-            col.setOrientation(LinearLayout.VERTICAL);
+            col.setOrientation(tight ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
             col.setGravity(Gravity.CENTER);
+            if (tight) col.setPadding(dp(6), 0, dp(6), 0);
             if (it.glyph != 0) {
                 ImageView ic = new ImageView(ctx);
                 ic.setImageResource(it.glyph);
                 ic.setColorFilter(tvFirst ? 0xFFB4BECA : 0xFFBFE9EE,
                         android.graphics.PorterDuff.Mode.SRC_IN);
-                LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(28), dp(28));
-                ilp.bottomMargin = dp(6);
+                int isz = dp(tight ? 20 : 28);
+                LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(isz, isz);
+                if (tight) ilp.rightMargin = dp(6);
+                else ilp.bottomMargin = dp(6);
                 col.addView(ic, ilp);
             }
             TextView tv = new TextView(ctx);
             tv.setText(it.label);
             tv.setTextColor(Color.WHITE);
-            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, tight ? 14 : 16);
             tv.setGravity(Gravity.CENTER);
             tv.setSingleLine(true);
             tv.setEllipsize(TextUtils.TruncateAt.END);
             col.addView(tv);
-            if (it.connected) {
+            if (it.connected && !tight) {
                 TextView tag = new TextView(ctx);
                 tag.setText(R.string.home_connected);
                 tag.setTextColor(0xFF7BD88F);

@@ -65,12 +65,8 @@
   <string name="opt_design_help">Classic: the sections, each under its heading. Dock: the first of your TV apps, in their sort order, on a band at the bottom of the first screen, with a glow in the selected app\'s colour, everything else in one grid below in the order set under Row order, and the clock and Settings in a bar at the top.</string>
   <string name="opt_design_classic">Classic</string>
   <string name="opt_design_dock">Dock</string>
-  <string name="opt_dock_size">Dock size</string>
-  <string name="opt_dock_size_help">How big the tiles in the dock are. Fewer fit at the larger sizes.</string>
-  <string name="opt_dock_s">Small</string>
-  <string name="opt_dock_m">Medium</string>
-  <string name="opt_dock_l">Large</string>
-  <string name="opt_dock_xl">Extra large</string>
+  <string name="opt_dock_tiles">Tiles in the dock</string>
+  <string name="opt_dock_tiles_help">How many tiles the dock holds, from 2 to 8. Fewer tiles are bigger.</string>
 
   <!-- Settings -->
   <string name="set_title">Settings</string>

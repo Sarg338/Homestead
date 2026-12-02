@@ -65,12 +65,8 @@
   <string name="opt_design_help">經典模式：各區塊排列於各自標題下方。快捷列（Dock）：排序最前方的電視應用程式排列於首頁底部的快捷列上，並帶有所選應用程式顏色的光暈，其餘內容依「列順序」設定排列於下方的單一格線中，頂部列則顯示時鐘與設定。</string>
   <string name="opt_design_classic">經典</string>
   <string name="opt_design_dock">快捷列</string>
-  <string name="opt_dock_size">快捷列大小</string>
-  <string name="opt_dock_size_help">快捷列中圖塊的大小。尺寸越大，可容納的圖塊數量越少。</string>
-  <string name="opt_dock_s">小</string>
-  <string name="opt_dock_m">中</string>
-  <string name="opt_dock_l">大</string>
-  <string name="opt_dock_xl">特大</string>
+  <string name="opt_dock_tiles">快捷列圖塊數</string>
+  <string name="opt_dock_tiles_help">快捷列可容納的圖塊數量，2 到 8 個。數量越少，圖塊越大。</string>
 
   <!-- Settings -->
   <string name="set_title">設定</string>

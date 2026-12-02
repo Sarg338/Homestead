@@ -36,7 +36,8 @@ they are under Settings → Home screen → Design, and Settings → Background.
 - **Two designs** (Settings → Home screen → Design). **Classic** is the look above and the
   default. **Dock** puts the first of your TV apps on a band at the bottom of the first
   screen, with a glow in the selected app's colour and everything else in one grid below;
-  the clock and Settings sit in a bar at the top. **Dock size** sets how big its tiles are.
+  the clock and Settings sit in a bar at the top. **Tiles in the dock** sets how many it
+  holds, from 2 to 8.
 - **The Home button comes here.** Pressing Home opens Homestead in about 170 ms instead of
   Amazon's home screen.
 - **HDMI and Composite inputs as tiles**, so switching source is one press from home.

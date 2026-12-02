@@ -1502,12 +1502,11 @@ public final class OnboardingPanel {
     }
 
     /**
-     * The dock's size, shown with Dock only: Left and Right step through the four sizes, and
-     * OK goes round them. The sheet is on the screen's edge with nothing beside this row, so
+     * The dock's number of tiles, shown with Dock only: Left and Right step through the
+     * numbers, and OK goes round them. The sheet is on the screen's edge with nothing beside this row, so
      * taking those two keys costs no way out of it.
      */
     private View dockSizeRow() {
-        final int[] sizes = { R.string.opt_dock_s, R.string.opt_dock_m, R.string.opt_dock_l, R.string.opt_dock_xl };
         final LinearLayout row = new LinearLayout(c);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -1520,7 +1519,7 @@ public final class OnboardingPanel {
         bg.setColor(SHEET_ROW);
         row.setBackground(bg);
 
-        TextView label = text(s(R.string.opt_dock_size), 15, WHITE, Typeface.NORMAL);
+        TextView label = text(s(R.string.opt_dock_tiles), 15, WHITE, Typeface.NORMAL);
         label.setMaxLines(2);
         row.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final TextView less = text("‹", 22, WHITE, Typeface.NORMAL);
@@ -1537,10 +1536,10 @@ public final class OnboardingPanel {
 
         final Runnable paint = new Runnable() {
             public void run() {
-                int n = Prefs.dockSize(c);
-                value.setText(s(sizes[n]));
-                less.setAlpha(n > 0 ? 1f : 0.25f);
-                more.setAlpha(n < sizes.length - 1 ? 1f : 0.25f);
+                int n = Prefs.dockTiles(c);
+                value.setText(String.valueOf(n));
+                less.setAlpha(n > Prefs.DOCK_TILES_MIN ? 1f : 0.25f);
+                more.setAlpha(n < Prefs.DOCK_TILES_MAX ? 1f : 0.25f);
             }
         };
         paint.run();
@@ -1549,9 +1548,9 @@ public final class OnboardingPanel {
             public boolean onKey(View v, int code, KeyEvent e) {
                 if (code != KeyEvent.KEYCODE_DPAD_LEFT && code != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
                 if (e.getAction() == KeyEvent.ACTION_DOWN && pressable()) {
-                    int n = Prefs.dockSize(c) + (code == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1);
-                    if (n >= 0 && n < sizes.length) {
-                        Prefs.setDockSize(c, n);
+                    int n = Prefs.dockTiles(c) + (code == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1);
+                    if (n >= Prefs.DOCK_TILES_MIN && n <= Prefs.DOCK_TILES_MAX) {
+                        Prefs.setDockTiles(c, n);
                         host.rebuildGrid();
                         paint.run();
                     }
@@ -1562,7 +1561,8 @@ public final class OnboardingPanel {
         row.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (!pressable()) return;
-                Prefs.setDockSize(c, (Prefs.dockSize(c) + 1) % sizes.length);
+                int n = Prefs.dockTiles(c) + 1;
+                Prefs.setDockTiles(c, n > Prefs.DOCK_TILES_MAX ? Prefs.DOCK_TILES_MIN : n);
                 host.rebuildGrid();
                 paint.run();
             }

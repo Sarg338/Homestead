@@ -60,12 +60,8 @@
     <string name="opt_design_help">Clásico: las secciones, cada una bajo su encabezado. Dock: las primeras apps para TV, en su orden de clasificación, en una franja al pie de la primera pantalla, con un resplandor del color de la app seleccionada. El resto aparece en una cuadrícula debajo, según Orden de las filas, y el reloj y Ajustes en una barra superior.</string>
     <string name="opt_design_classic">Clásico</string>
     <string name="opt_design_dock">Dock</string>
-    <string name="opt_dock_size">Tamaño del dock</string>
-    <string name="opt_dock_size_help">El tamaño de los mosaicos del dock. Cuanto mayores sean, menos cabrán.</string>
-    <string name="opt_dock_s">Pequeño</string>
-    <string name="opt_dock_m">Mediano</string>
-    <string name="opt_dock_l">Grande</string>
-    <string name="opt_dock_xl">Muy grande</string>
+    <string name="opt_dock_tiles">Mosaicos en el dock</string>
+    <string name="opt_dock_tiles_help">Cuántos mosaicos caben en el dock, de 2 a 8. Cuantos menos haya, más grandes serán.</string>
     <string name="set_title">Ajustes</string>
     <string name="set_home">Pantalla de inicio</string>
     <string name="set_bg">Fondo</string>

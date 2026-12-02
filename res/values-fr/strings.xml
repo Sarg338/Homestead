@@ -62,12 +62,8 @@
   <string name="opt_design_help">Classique : les sections, chacune sous son titre. Dock : les premières de vos applis TV, dans leur ordre de tri, sur un bandeau en bas du premier écran, avec un halo de la couleur de l\'appli sélectionnée, tout le reste dans une seule grille en dessous, dans l\'ordre choisi sous Ordre des rangées, et l\'horloge et les Réglages dans une barre en haut.</string>
   <string name="opt_design_classic">Classique</string>
   <string name="opt_design_dock">Dock</string>
-  <string name="opt_dock_size">Taille du dock</string>
-  <string name="opt_dock_size_help">La taille des tuiles du dock. Il en tient moins aux grandes tailles.</string>
-  <string name="opt_dock_s">Petite</string>
-  <string name="opt_dock_m">Moyenne</string>
-  <string name="opt_dock_l">Grande</string>
-  <string name="opt_dock_xl">Très grande</string>
+  <string name="opt_dock_tiles">Tuiles dans le dock</string>
+  <string name="opt_dock_tiles_help">Le nombre de tuiles du dock, de 2 à 8. Moins il y en a, plus elles sont grandes.</string>
 
   <!-- Réglages -->
   <string name="set_title">Réglages</string>

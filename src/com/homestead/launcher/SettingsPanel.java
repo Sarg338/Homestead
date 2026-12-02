@@ -200,15 +200,14 @@ public final class SettingsPanel {
     private static View buildHome(final Context c, final Host host, final Runnable changed) {
         final Panel p = new Panel(c, c.getString(R.string.set_home), null, Panel.SHEET);
 
-        // The design first: it decides what the rest of the page means. Dock size shows
-        // only with Dock; Row order (further down) keeps one order per design.
+        // The design first: it decides what the rest of the page means. The dock's number
+        // of tiles shows only with Dock; Row order (further down) keeps one order per design.
         final int[] designs = { R.string.opt_design_classic, R.string.opt_design_dock };
-        final int[] sizes = { R.string.opt_dock_s, R.string.opt_dock_m, R.string.opt_dock_l, R.string.opt_dock_xl };
         final Panel.Row[] orderRow = new Panel.Row[1];
         final Panel.Row design = p.addRow(c.getString(R.string.opt_design),
                 c.getString(designs[Prefs.design(c)]), null);
-        final Panel.Row dockSize = p.addRow(c.getString(R.string.opt_dock_size),
-                c.getString(sizes[Prefs.dockSize(c)]), null);
+        final Panel.Row dockSize = p.addRow(c.getString(R.string.opt_dock_tiles),
+                String.valueOf(Prefs.dockTiles(c)), null);
         dockSize.cell.setVisibility(Prefs.design(c) == Prefs.DESIGN_DOCK ? View.VISIBLE : View.GONE);
         design.cell.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -224,13 +223,14 @@ public final class SettingsPanel {
         design.setHelp(c.getString(R.string.opt_design_help));
         dockSize.cell.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                int n = (Prefs.dockSize(c) + 1) % sizes.length;
-                Prefs.setDockSize(c, n);
-                dockSize.setValue(c.getString(sizes[n]));
+                int n = Prefs.dockTiles(c) + 1;
+                if (n > Prefs.DOCK_TILES_MAX) n = Prefs.DOCK_TILES_MIN;
+                Prefs.setDockTiles(c, n);
+                dockSize.setValue(String.valueOf(n));
                 host.rebuildGrid();
             }
         });
-        dockSize.setHelp(c.getString(R.string.opt_dock_size_help));
+        dockSize.setHelp(c.getString(R.string.opt_dock_tiles_help));
 
         final Panel.Row hidden = p.addRow(c.getString(R.string.set_hidden),
                 String.valueOf(Prefs.hiddenCount(c)), null).opens();

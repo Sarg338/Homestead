@@ -50,8 +50,22 @@ final class AnimatedBackgroundDrawable extends Drawable {
     private static final String TAG = "Homestead";
     /** Rain, snow and lightning move fast; stars and mist only drift. */
     private static final long FRAME_FAST_MS = 33L, FRAME_SLOW_MS = 66L;
-    private static final Map<String, Bitmap> CACHE = new HashMap<String, Bitmap>();
+    private static Bitmap cachedBitmap;
+    private static String cachedAsset;
+    private static int cacheGen;
     private static final Map<String, Boolean> LOADING = new HashMap<String, Boolean>();
+
+    /**
+     * Releases the cached weather bitmap when switching away from Live weather.
+     * Not recycled, since another grid (overlay or activity) may still draw it until its
+     * next repaint; cacheGen prevents an in-flight decode from repopulating it afterward.
+     */
+    static void drop() {
+        if (cachedBitmap == null && cachedAsset == null && LOADING.isEmpty()) return;
+        cachedBitmap = null;
+        cachedAsset = null;
+        cacheGen++;
+    }
 
     private final Context ctx;
     private final String id;
@@ -382,10 +396,10 @@ final class AnimatedBackgroundDrawable extends Drawable {
     }
 
     private Bitmap getOrLoad(final String asset) {
-        Bitmap b = CACHE.get(asset);
-        if (b != null) return b;
+        if (asset.equals(cachedAsset) && cachedBitmap != null) return cachedBitmap;
         if (Boolean.TRUE.equals(LOADING.get(asset))) return null;
         LOADING.put(asset, Boolean.TRUE);
+        final int gen = cacheGen;
         new Thread(new Runnable() {
             public void run() {
                 Bitmap decoded = null;
@@ -412,7 +426,11 @@ final class AnimatedBackgroundDrawable extends Drawable {
                 handler.post(new Runnable() {
                     public void run() {
                         LOADING.remove(asset);
-                        if (result != null) CACHE.put(asset, result);
+                        if (result != null && gen == cacheGen
+                                && Backgrounds.isAnimated(Backgrounds.currentId(ctx))) {
+                            cachedBitmap = result;
+                            cachedAsset = asset;
+                        }
                         invalidateSelf();
                     }
                 });

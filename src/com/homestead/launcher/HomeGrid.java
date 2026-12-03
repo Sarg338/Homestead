@@ -429,6 +429,7 @@ public class HomeGrid implements SettingsPanel.Host {
         String state = p.name;
         String id = Backgrounds.currentId(ctx);
         boolean animated = Backgrounds.isAnimated(id);
+        if (!animated) AnimatedBackgroundDrawable.drop();
         String badge = null;
         if (animated) {
             Backgrounds.drop();

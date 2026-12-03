@@ -10,7 +10,7 @@ source rather than as binaries. They are not committed (`.gitignore`).
 
 ## Photos
 
-Four CC0 photos from Wikimedia Commons, committed in their 1920 px versions. CC0 needs no
+Four CC0 photos from Wikimedia Commons, committed at 1920×1080 (cropped to 16:9 from their 1920 px versions). CC0 needs no
 attribution; the sources are listed here so anyone can check them. Licence and author read from
 the Commons file pages on 2026-11-03.
 

@@ -306,7 +306,7 @@ public final class AdbBridge {
         } else {
             services = current + ":" + comp;
         }
-        return new String[]{
+        String[] cmds = {
                 "settings put secure enabled_accessibility_services '" + services + "'",
                 "settings put secure accessibility_enabled 1",
                 // Optional: only the fallback overlay and usage paths need these.
@@ -316,6 +316,25 @@ public final class AdbBridge {
                 // Lets HomeKeyWatcher catch Home presses before Amazon's home draws.
                 "pm grant " + pkg + " android.permission.READ_LOGS",
         };
+        if (!restrictedSettings()) return cmds;
+        String[] all = new String[cmds.length + 1];
+        all[0] = allowRestrictedCommand(pkg);
+        System.arraycopy(cmds, 0, all, 1, cmds.length);
+        return all;
+    }
+
+    /**
+     * From Android 13 the system treats an accessibility service of a sideloaded app as a
+     * restricted setting, and clears it from the enabled list again until the app is allowed
+     * them. Older systems do not know the operation, so it is only sent where it exists.
+     */
+    static boolean restrictedSettings() {
+        return android.os.Build.VERSION.SDK_INT >= 33;
+    }
+
+    /** Has to run before the accessibility service is written, see restrictedSettings(). */
+    static String allowRestrictedCommand(String pkg) {
+        return "appops set " + pkg + " ACCESS_RESTRICTED_SETTINGS allow";
     }
 
     /**

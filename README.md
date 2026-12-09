@@ -187,6 +187,13 @@ The first two commands switch the Home button on; the first replaces any other
 accessibility service you have switched on. The first grant lets TV Health change settings
 from the remote. The second lets Homestead catch the Home press early, so Amazon's home
 screen does not flash first, and makes Home work while Amazon's home screen is showing.
+On Fire OS 14, which switches the Home button off again until Homestead is allowed
+restricted settings, run this before the other commands:
+
+```sh
+adb shell appops set com.homestead.launcher ACCESS_RESTRICTED_SETTINGS allow
+```
+
 On Fire OS 6, which refuses the accessibility service, also run
 
 ```sh

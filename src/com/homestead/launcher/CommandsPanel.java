@@ -58,6 +58,8 @@ public final class CommandsPanel {
         a.setValueColor(svc ? OK : WARN);
         if (!svc) {
             p.addNote(c.getString(R.string.cmd_svc_note) + "\n\n"
+                    + (AdbBridge.restrictedSettings()
+                            ? "adb shell " + AdbBridge.allowRestrictedCommand(pkg) + "\n" : "")
                     + "adb shell settings put secure enabled_accessibility_services "
                     + pkg + "/" + pkg + ".HomeRedirectService\n"
                     + "adb shell settings put secure accessibility_enabled 1");

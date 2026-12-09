@@ -790,4 +790,26 @@
     <string name="weather_cond_rain">Lluvia</string>
     <string name="weather_cond_snow">Nieve</string>
     <string name="weather_cond_storm">Tormenta</string>
+    <!-- PIN lock -->
+    <string name="tm_lock">Bloquear con PIN</string>
+    <string name="tm_lock_help">Pide un PIN de 4 dígitos antes de abrir esta app desde Homestead. Se puede seguir abriendo con la voz o desde las pantallas de Amazon.</string>
+    <string name="tm_unlock">Desbloquear</string>
+    <string name="tm_unlock_help">Esta app vuelve a abrirse sin el PIN.</string>
+    <string name="tm_locked">%1$s ahora pide el PIN</string>
+    <string name="tm_unlocked">%1$s ya no pide el PIN</string>
+    <string name="pin_enter">Introduce el PIN</string>
+    <string name="pin_choose">Elige un PIN de 4 dígitos</string>
+    <string name="pin_again">Introdúcelo de nuevo</string>
+    <string name="pin_mismatch">No coinciden. Elige un PIN de 4 dígitos</string>
+    <string name="pin_wrong">PIN incorrecto</string>
+    <string name="pin_wait">Demasiados intentos incorrectos. Vuelve a intentarlo en %1$s</string>
+    <string name="set_pinlock">Bloqueo con PIN</string>
+    <string name="set_pinlock_help">Las apps bloqueadas piden un PIN de 4 dígitos antes de abrirse desde Homestead. Bloquea una app desde el menú de su mosaico. ¿Has olvidado el PIN? Restablécelo desde un ordenador:</string>
+    <string name="pinlock_intro">Para bloquear una app, pulsa MENU en su mosaico (o mantén pulsado Seleccionar) y elige «Bloquear con PIN». La primera vez eliges un PIN de 4 dígitos.</string>
+    <string name="pinlock_limits">El PIN solo se pide cuando una app bloqueada se abre desde Homestead. La app se puede seguir abriendo con la voz o desde las pantallas de Amazon.</string>
+    <string name="pinlock_change">Cambiar el PIN</string>
+    <string name="pinlock_remove">Quitar el PIN</string>
+    <string name="pinlock_remove_help">Quita el PIN y desbloquea todas las apps.</string>
+    <string name="pinlock_changed">PIN cambiado</string>
+    <string name="pinlock_removed">PIN quitado. Todas las apps están desbloqueadas.</string>
 </resources>

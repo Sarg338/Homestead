@@ -829,4 +829,26 @@
   <string name="weather_cond_rain">Rain</string>
   <string name="weather_cond_snow">Snow</string>
   <string name="weather_cond_storm">Storm</string>
+  <!-- PIN lock -->
+  <string name="tm_lock">Lock with PIN</string>
+  <string name="tm_lock_help">Asks for a 4-digit PIN before this app opens from Homestead. It can still be opened by voice or from Amazon\'s own screens.</string>
+  <string name="tm_unlock">Unlock</string>
+  <string name="tm_unlock_help">This app opens without the PIN again.</string>
+  <string name="tm_locked">%1$s now asks for the PIN</string>
+  <string name="tm_unlocked">%1$s no longer asks for the PIN</string>
+  <string name="pin_enter">Enter the PIN</string>
+  <string name="pin_choose">Choose a 4-digit PIN</string>
+  <string name="pin_again">Enter it again</string>
+  <string name="pin_mismatch">The two did not match. Choose a 4-digit PIN</string>
+  <string name="pin_wrong">Wrong PIN</string>
+  <string name="pin_wait">Too many wrong tries. Try again in %1$s</string>
+  <string name="set_pinlock">PIN lock</string>
+  <string name="set_pinlock_help">Locked apps ask for a 4-digit PIN before they open from Homestead. Lock an app from its tile menu. Forgot the PIN? Reset it from a computer:</string>
+  <string name="pinlock_intro">To lock an app, press MENU on its tile (or hold Select) and choose \"Lock with PIN\". The first time, you choose a 4-digit PIN.</string>
+  <string name="pinlock_limits">The PIN is asked only when a locked app is opened from Homestead. The app can still be opened by voice or from Amazon\'s own screens.</string>
+  <string name="pinlock_change">Change PIN</string>
+  <string name="pinlock_remove">Remove PIN</string>
+  <string name="pinlock_remove_help">Removes the PIN and unlocks every app.</string>
+  <string name="pinlock_changed">PIN changed</string>
+  <string name="pinlock_removed">PIN removed. Every app is unlocked.</string>
 </resources>

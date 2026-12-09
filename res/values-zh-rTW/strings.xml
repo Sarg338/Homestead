@@ -829,4 +829,26 @@
   <string name="weather_cond_rain">雨</string>
   <string name="weather_cond_snow">雪</string>
   <string name="weather_cond_storm">雷雨</string>
+  <!-- PIN lock -->
+  <string name="tm_lock">以 PIN 碼鎖定</string>
+  <string name="tm_lock_help">從 Homestead 開啟此應用程式前，會先要求輸入 4 位數 PIN 碼。仍可透過語音或 Amazon 自己的畫面開啟它。</string>
+  <string name="tm_unlock">解除鎖定</string>
+  <string name="tm_unlock_help">此應用程式開啟時不再需要 PIN 碼。</string>
+  <string name="tm_locked">%1$s 現在需要 PIN 碼</string>
+  <string name="tm_unlocked">%1$s 不再需要 PIN 碼</string>
+  <string name="pin_enter">請輸入 PIN 碼</string>
+  <string name="pin_choose">請設定 4 位數 PIN 碼</string>
+  <string name="pin_again">請再輸入一次</string>
+  <string name="pin_mismatch">兩次輸入不一致。請設定 4 位數 PIN 碼</string>
+  <string name="pin_wrong">PIN 碼錯誤</string>
+  <string name="pin_wait">錯誤次數過多。請於 %1$s 後再試</string>
+  <string name="set_pinlock">PIN 碼鎖定</string>
+  <string name="set_pinlock_help">已鎖定的應用程式從 Homestead 開啟前，會先要求輸入 4 位數 PIN 碼。可從圖塊選單鎖定應用程式。忘記 PIN 碼？請從電腦重設：</string>
+  <string name="pinlock_intro">若要鎖定應用程式，請在其圖塊上按 MENU 鍵（或按住「選取」鍵），然後選擇「以 PIN 碼鎖定」。第一次使用時，需設定 4 位數 PIN 碼。</string>
+  <string name="pinlock_limits">只有從 Homestead 開啟已鎖定的應用程式時才會要求 PIN 碼。仍可透過語音或 Amazon 自己的畫面開啟該應用程式。</string>
+  <string name="pinlock_change">變更 PIN 碼</string>
+  <string name="pinlock_remove">移除 PIN 碼</string>
+  <string name="pinlock_remove_help">移除 PIN 碼並解除所有應用程式的鎖定。</string>
+  <string name="pinlock_changed">PIN 碼已變更</string>
+  <string name="pinlock_removed">PIN 碼已移除。所有應用程式皆已解除鎖定。</string>
 </resources>

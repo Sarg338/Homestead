@@ -826,4 +826,26 @@
   <string name="weather_cond_rain">Pluie</string>
   <string name="weather_cond_snow">Neige</string>
   <string name="weather_cond_storm">Orage</string>
+  <!-- PIN lock -->
+  <string name="tm_lock">Verrouiller par code PIN</string>
+  <string name="tm_lock_help">Demande un code PIN à 4 chiffres avant d\'ouvrir cette appli depuis Homestead. Elle peut toujours être ouverte à la voix ou depuis les écrans d\'Amazon.</string>
+  <string name="tm_unlock">Déverrouiller</string>
+  <string name="tm_unlock_help">Cette appli s\'ouvre de nouveau sans le code PIN.</string>
+  <string name="tm_locked">%1$s demande maintenant le code PIN</string>
+  <string name="tm_unlocked">%1$s ne demande plus le code PIN</string>
+  <string name="pin_enter">Saisissez le code PIN</string>
+  <string name="pin_choose">Choisissez un code PIN à 4 chiffres</string>
+  <string name="pin_again">Saisissez-le de nouveau</string>
+  <string name="pin_mismatch">Les deux saisies diffèrent. Choisissez un code PIN à 4 chiffres</string>
+  <string name="pin_wrong">Code PIN incorrect</string>
+  <string name="pin_wait">Trop d\'essais incorrects. Réessayez dans %1$s</string>
+  <string name="set_pinlock">Verrouillage par code PIN</string>
+  <string name="set_pinlock_help">Les applis verrouillées demandent un code PIN à 4 chiffres avant de s\'ouvrir depuis Homestead. Verrouillez une appli depuis le menu de sa tuile. Code oublié ? Réinitialisez-le depuis un ordinateur :</string>
+  <string name="pinlock_intro">Pour verrouiller une appli, appuyez sur MENU sur sa tuile (ou faites un appui long) et choisissez « Verrouiller par code PIN ». La première fois, vous choisissez un code PIN à 4 chiffres.</string>
+  <string name="pinlock_limits">Le code PIN n\'est demandé que lorsqu\'une appli verrouillée est ouverte depuis Homestead. L\'appli peut toujours être ouverte à la voix ou depuis les écrans d\'Amazon.</string>
+  <string name="pinlock_change">Modifier le code PIN</string>
+  <string name="pinlock_remove">Supprimer le code PIN</string>
+  <string name="pinlock_remove_help">Supprime le code PIN et déverrouille toutes les applis.</string>
+  <string name="pinlock_changed">Code PIN modifié</string>
+  <string name="pinlock_removed">Code PIN supprimé. Toutes les applis sont déverrouillées.</string>
 </resources>

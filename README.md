@@ -50,6 +50,14 @@ they are under Settings → Home screen → Design, and Settings → Background.
 - **Hide anything** you do not want to see, from the same menu.
 - **Rename an input** from the same menu, so HDMI 1 can read PlayStation. The tile keeps
   its place and its icon.
+- **Lock an app with a PIN** from the same menu: **Lock with PIN** asks for a four-digit
+  PIN before that app opens from Homestead. The first time, you choose the PIN; locking and
+  unlocking an app need it too, and **Settings → Home screen → PIN lock** changes or removes
+  it. Five wrong entries in a row bring a wait. This is a courtesy lock for a shared TV, not
+  parental control: the app can still be opened by voice or from Fire OS's own screens, and
+  clearing Homestead's data in Fire OS's settings removes the lock. Forgot the PIN? From a
+  computer, `adb shell content delete --uri content://com.homestead.launcher.pin/lock`
+  removes the PIN and unlocks every app, and keeps your other settings.
 - **Pick a background** in Settings: the blue gradient, a few darker ones, plain black for
   OLED screens and night viewing, eight built-in **landscapes** (four drawn, four photos),
   [your own photo](#your-own-background-photo), or Bing's image of the day. Bing is optional,

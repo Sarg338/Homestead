@@ -329,6 +329,17 @@ public class Panel {
         return e;
     }
 
+    /** A view of the caller's own in the list, such as a number pad, centred in its width. */
+    public void addView(View v) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        p.gravity = Gravity.CENTER_HORIZONTAL;
+        p.topMargin = dp(2);
+        p.bottomMargin = dp(10);
+        column.addView(v, p);
+        lastRow = null;
+    }
+
     /** Explains every row of the current section that has no explanation of its own. */
     public void addSectionHelp(String text) {
         section.help = text;

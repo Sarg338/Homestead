@@ -105,6 +105,13 @@
               android:authorities="com.homestead.launcher.background"
               android:exported="true"/>
 
+    <!-- Resets a forgotten PIN lock from "adb shell content delete". Exported so the shell
+         can reach it; the provider refuses every caller except the shell user and root,
+         and nothing can be read through it. -->
+    <provider android:name=".PinResetProvider"
+              android:authorities="com.homestead.launcher.pin"
+              android:exported="true"/>
+
     <!-- Open our launcher at boot instead of Amazon's -->
     <receiver android:name=".BootReceiver" android:exported="true">
       <intent-filter android:priority="999">

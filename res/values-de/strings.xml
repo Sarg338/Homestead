@@ -829,4 +829,26 @@
   <string name="weather_cond_rain">Regen</string>
   <string name="weather_cond_snow">Schnee</string>
   <string name="weather_cond_storm">Gewitter</string>
+  <!-- PIN lock -->
+  <string name="tm_lock">Mit PIN sperren</string>
+  <string name="tm_lock_help">Fragt nach einer 4-stelligen PIN, bevor diese App aus Homestead geöffnet wird. Per Sprache oder über Amazons eigene Bildschirme lässt sie sich weiterhin öffnen.</string>
+  <string name="tm_unlock">Entsperren</string>
+  <string name="tm_unlock_help">Diese App öffnet sich wieder ohne PIN.</string>
+  <string name="tm_locked">%1$s fragt jetzt nach der PIN</string>
+  <string name="tm_unlocked">%1$s fragt nicht mehr nach der PIN</string>
+  <string name="pin_enter">PIN eingeben</string>
+  <string name="pin_choose">4-stellige PIN wählen</string>
+  <string name="pin_again">Noch einmal eingeben</string>
+  <string name="pin_mismatch">Die Eingaben stimmen nicht überein. 4-stellige PIN wählen</string>
+  <string name="pin_wrong">Falsche PIN</string>
+  <string name="pin_wait">Zu viele falsche Versuche. Neuer Versuch in %1$s</string>
+  <string name="set_pinlock">PIN-Sperre</string>
+  <string name="set_pinlock_help">Gesperrte Apps fragen nach einer 4-stelligen PIN, bevor sie sich aus Homestead öffnen. Sperren Sie eine App über das Menü ihrer Kachel. PIN vergessen? Von einem Computer zurücksetzen:</string>
+  <string name="pinlock_intro">Um eine App zu sperren, drücken Sie MENÜ auf ihrer Kachel (oder lange drücken) und wählen Sie „Mit PIN sperren“. Beim ersten Mal wählen Sie eine 4-stellige PIN.</string>
+  <string name="pinlock_limits">Die PIN wird nur abgefragt, wenn eine gesperrte App aus Homestead geöffnet wird. Per Sprache oder über Amazons eigene Bildschirme lässt sich die App weiterhin öffnen.</string>
+  <string name="pinlock_change">PIN ändern</string>
+  <string name="pinlock_remove">PIN entfernen</string>
+  <string name="pinlock_remove_help">Entfernt die PIN und entsperrt alle Apps.</string>
+  <string name="pinlock_changed">PIN geändert</string>
+  <string name="pinlock_removed">PIN entfernt. Alle Apps sind entsperrt.</string>
 </resources>

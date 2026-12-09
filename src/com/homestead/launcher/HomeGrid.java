@@ -750,6 +750,17 @@ public class HomeGrid implements SettingsPanel.Host {
                 public void run() { showRenameInput(it); }
             }).opens().setHelp(ctx.getString(R.string.tm_rename_help));
         }
+        if (Pin.lockable(it)) {
+            final boolean locked = Pin.isSet(ctx) && Pin.isLocked(ctx, key);
+            p.addRow(ctx.getString(locked ? R.string.tm_unlock : R.string.tm_lock), "",
+                    new Runnable() {
+                public void run() {
+                    closePanel();
+                    changeLock(it, !locked);
+                }
+            }).opens().setHelp(ctx.getString(locked ? R.string.tm_unlock_help
+                    : R.string.tm_lock_help));
+        }
         if (hideable(it)) {
             p.addRow(ctx.getString(R.string.tm_hide), "", new Runnable() {
                 public void run() {
@@ -2224,12 +2235,7 @@ public class HomeGrid implements SettingsPanel.Host {
             }
         });
         cell.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                // A tile that opens a panel in this window is not reported as a pick; that
-                // would make an overlay host dismiss itself.
-                if (listener != null && !opensPanel(it)) listener.onPick(it);
-                act(it);
-            }
+            public void onClick(View v) { open(it); }
         });
         cell.setOnLongClickListener(new View.OnLongClickListener() {
             // In Simple mode a held Select falls through to a normal click.
@@ -2563,6 +2569,48 @@ public class HomeGrid implements SettingsPanel.Host {
                                 == android.view.InputDevice.SOURCE_HDMI ? " (HDMI-CEC)" : "")
                         + ", " + (android.os.SystemClock.uptimeMillis() - lastKeyAt) + "ms ago";
         android.util.Log.i("Homestead", "opening " + what + " (" + how + ")");
+    }
+
+    /**
+     * A tile was chosen. A locked app asks for the PIN first, on a sheet in this window, and
+     * goes on only once it is right. The overlay hands its open sheets to the activity (see
+     * adoptPanels), so the rest runs in whichever grid holds the sheet by then.
+     */
+    private void open(final AppModel.Item it) {
+        if (!Pin.locks(ctx, it)) {
+            proceed(it);
+            return;
+        }
+        logOpen("PIN prompt, " + it.label);
+        final PanelHost host = panelHost;
+        showPanel(PinPanel.ask(ctx, host, it.label, new Runnable() {
+            public void run() { host.grid.proceed(it); }
+        }));
+    }
+
+    private void proceed(AppModel.Item it) {
+        // A tile that opens a panel in this window is not reported as a pick; that would
+        // make an overlay host dismiss itself.
+        if (listener != null && !opensPanel(it)) listener.onPick(it);
+        act(it);
+    }
+
+    /**
+     * Lock or unlock an app from its menu. The PIN comes first either way, so a lock cannot
+     * be taken off, or put on, by someone who does not know it; with no PIN yet, one is
+     * chosen here.
+     */
+    private void changeLock(AppModel.Item it, final boolean lock) {
+        final String key = it.key(), label = it.label;
+        Runnable done = new Runnable() {
+            public void run() {
+                Pin.setLocked(ctx, key, lock);
+                Toast.makeText(ctx, ctx.getString(lock ? R.string.tm_locked
+                        : R.string.tm_unlocked, label), Toast.LENGTH_SHORT).show();
+            }
+        };
+        showPanel(Pin.isSet(ctx) ? PinPanel.ask(ctx, panelHost, label, done)
+                : PinPanel.choose(ctx, panelHost, label, done));
     }
 
     private void act(AppModel.Item it) {

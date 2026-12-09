@@ -255,6 +255,30 @@ public final class SettingsPanel {
 
         p.addNote(c.getString(R.string.set_hidden_note));
 
+        // Apps are locked from their tile menus; this row is where the PIN itself is
+        // changed or removed, and it asks for the PIN before it opens.
+        final Panel.Row lock = p.addRow(c.getString(R.string.set_pinlock),
+                pinLockSummary(c), null).opens();
+        lock.cell.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (!Pin.isSet(c)) {
+                    host.showPanel(buildPinLock(c, host));
+                    return;
+                }
+                host.showPanel(PinPanel.ask(c, host, c.getString(R.string.set_pinlock),
+                        new Runnable() {
+                            public void run() { host.showPanel(buildPinLock(c, host)); }
+                        }));
+            }
+        });
+        lock.cell.setOnFocusChangeListener(chain(lock.cell.getOnFocusChangeListener(),
+                new Runnable() {
+                    public void run() { lock.setValue(pinLockSummary(c)); }
+                }));
+        // The way out of a forgotten PIN stands here, where no PIN is needed to read it.
+        lock.setHelp(c.getString(R.string.set_pinlock_help) + "\n\n"
+                + PinResetProvider.COMMAND);
+
         final Panel.Row sort = p.addRow(c.getString(R.string.set_sort), sortLabel(c), null);
         sort.cell.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -1039,6 +1063,49 @@ public final class SettingsPanel {
             public void run() {
                 p.root.post(new Runnable() { public void run() { start.requestFocus(); } });
             }
+        });
+        return p.root;
+    }
+
+    // ---------------------------------------------------------------- PIN lock
+
+    /** The number of locked apps, or "off" while no PIN is set. */
+    private static String pinLockSummary(Context c) {
+        return Pin.isSet(c) ? String.valueOf(Pin.lockedCount(c)) : c.getString(R.string.v_off);
+    }
+
+    /**
+     * The PIN lock's page. With a PIN set it is reached only through the PIN, so changing or
+     * removing it here asks for nothing more. Without one it only says how to lock an app.
+     */
+    private static View buildPinLock(final Context c, final Host host) {
+        final String title = c.getString(R.string.set_pinlock);
+        final Panel p = new Panel(c, title, null, Panel.SHEET);
+        if (!Pin.isSet(c)) {
+            p.addText(c.getString(R.string.pinlock_intro));
+            p.addText(c.getString(R.string.pinlock_limits));
+        } else {
+            p.addRow(c.getString(R.string.pinlock_change), "", new Runnable() {
+                public void run() {
+                    host.showPanel(PinPanel.choose(c, host, title, new Runnable() {
+                        public void run() {
+                            android.widget.Toast.makeText(c, R.string.pinlock_changed,
+                                    android.widget.Toast.LENGTH_SHORT).show();
+                        }
+                    }));
+                }
+            }).opens().setHelp(c.getString(R.string.pinlock_limits));
+            p.addRow(c.getString(R.string.pinlock_remove), "", new Runnable() {
+                public void run() {
+                    Pin.clear(c);
+                    android.widget.Toast.makeText(c, R.string.pinlock_removed,
+                            android.widget.Toast.LENGTH_SHORT).show();
+                    host.closePanel();
+                }
+            }).setHelp(c.getString(R.string.pinlock_remove_help));
+        }
+        p.addRow(c.getString(R.string.set_back), "", new Runnable() {
+            public void run() { host.closePanel(); }
         });
         return p.root;
     }

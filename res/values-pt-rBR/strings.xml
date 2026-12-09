@@ -829,4 +829,26 @@
   <string name="weather_cond_rain">Chuva</string>
   <string name="weather_cond_snow">Neve</string>
   <string name="weather_cond_storm">Tempestade</string>
+  <!-- PIN lock -->
+  <string name="tm_lock">Bloquear com PIN</string>
+  <string name="tm_lock_help">Pede um PIN de 4 dígitos antes de abrir este aplicativo pelo Homestead. Ele ainda pode ser aberto por voz ou pelas telas da própria Amazon.</string>
+  <string name="tm_unlock">Desbloquear</string>
+  <string name="tm_unlock_help">Este aplicativo volta a abrir sem o PIN.</string>
+  <string name="tm_locked">%1$s agora pede o PIN</string>
+  <string name="tm_unlocked">%1$s não pede mais o PIN</string>
+  <string name="pin_enter">Digite o PIN</string>
+  <string name="pin_choose">Escolha um PIN de 4 dígitos</string>
+  <string name="pin_again">Digite de novo</string>
+  <string name="pin_mismatch">Os dois não coincidem. Escolha um PIN de 4 dígitos</string>
+  <string name="pin_wrong">PIN incorreto</string>
+  <string name="pin_wait">Muitas tentativas erradas. Tente de novo em %1$s</string>
+  <string name="set_pinlock">Bloqueio com PIN</string>
+  <string name="set_pinlock_help">Aplicativos bloqueados pedem um PIN de 4 dígitos antes de abrir pelo Homestead. Bloqueie um aplicativo pelo menu do bloco dele. Esqueceu o PIN? Redefina a partir de um computador:</string>
+  <string name="pinlock_intro">Para bloquear um aplicativo, pressione MENU no bloco dele (ou segure Selecionar) e escolha \"Bloquear com PIN\". Na primeira vez, você escolhe um PIN de 4 dígitos.</string>
+  <string name="pinlock_limits">O PIN só é pedido quando um aplicativo bloqueado é aberto pelo Homestead. O aplicativo ainda pode ser aberto por voz ou pelas telas da própria Amazon.</string>
+  <string name="pinlock_change">Alterar o PIN</string>
+  <string name="pinlock_remove">Remover o PIN</string>
+  <string name="pinlock_remove_help">Remove o PIN e desbloqueia todos os aplicativos.</string>
+  <string name="pinlock_changed">PIN alterado</string>
+  <string name="pinlock_removed">PIN removido. Todos os aplicativos estão desbloqueados.</string>
 </resources>

@@ -55,6 +55,12 @@ final class PinPanel {
     /** A check or a save is running on its thread; keys wait. */
     private boolean busy;
 
+    /** The sheets built here, so a second one is not put on top of the first. */
+    private static final java.util.Set<View> SHEETS = java.util.Collections.newSetFromMap(
+            new java.util.WeakHashMap<View, Boolean>());
+
+    static boolean isSheet(View v) { return v != null && SHEETS.contains(v); }
+
     private View root;
     private TextView prompt;
     private Dots dots;
@@ -141,10 +147,18 @@ final class PinPanel {
         cancel.cell.setOnKeyListener(typed);
 
         root = p.root;
+        SHEETS.add(root);
         root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             private boolean shown;
             public void onViewAttachedToWindow(View v) {
                 if (waiting()) tick.run();
+                if (!watching) {
+                    try {
+                        ctx.registerReceiver(screenOff, new android.content.IntentFilter(
+                                android.content.Intent.ACTION_SCREEN_OFF));
+                        watching = true;
+                    } catch (Throwable ignored) { }
+                }
                 if (shown) return;
                 shown = true;
                 // The page takes its first key when it is shown, a step after this; start on
@@ -157,7 +171,13 @@ final class PinPanel {
                     }
                 });
             }
-            public void onViewDetachedFromWindow(View v) { main.removeCallbacks(tick); }
+            public void onViewDetachedFromWindow(View v) {
+                main.removeCallbacks(tick);
+                if (watching) {
+                    try { ctx.unregisterReceiver(screenOff); } catch (Throwable ignored) { }
+                    watching = false;
+                }
+            }
         });
 
         show(choosing ? R.string.pin_choose : R.string.pin_enter, false);
@@ -183,6 +203,11 @@ final class PinPanel {
 
     private void digit(char d) {
         if (busy || waiting() || count >= Pin.LENGTH) return;
+        // The PIN was reset from a computer while this sheet was up: nothing is left to ask.
+        if (!choosing && !Pin.isSet(ctx)) {
+            host.closePanel();
+            return;
+        }
         if (count == 0) show(choosing ? (first == null ? R.string.pin_choose : R.string.pin_again)
                 : R.string.pin_enter, false);
         entry[count++] = d;
@@ -252,6 +277,24 @@ final class PinPanel {
         }
     }
 
+    /**
+     * The TV went to sleep with the sheet open: digits typed so far are dropped, so whoever
+     * wakes it does not start from someone else's half-entered PIN.
+     */
+    private boolean watching;
+    private final android.content.BroadcastReceiver screenOff =
+            new android.content.BroadcastReceiver() {
+        public void onReceive(Context c, android.content.Intent i) {
+            if (busy) return;
+            if (first != null) {
+                Arrays.fill(first, '\0');
+                first = null;
+            }
+            reset();
+            show(choosing ? R.string.pin_choose : R.string.pin_enter, false);
+        }
+    };
+
     private void reset() {
         Arrays.fill(entry, '\0');
         count = 0;
@@ -275,7 +318,8 @@ final class PinPanel {
             prompt.setText(ctx.getString(R.string.pin_wait,
                     (s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60)));
             prompt.setTextColor(WARN);
-            main.postDelayed(this, 500L);
+            // Only while it is on screen; shown again, it starts counting again.
+            if (root != null && root.isAttachedToWindow()) main.postDelayed(this, 500L);
         }
     };
 

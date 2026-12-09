@@ -959,6 +959,12 @@ public class HomeGrid implements SettingsPanel.Host {
     }
 
     public void showPanel(final View v) {
+        // Select pressed twice in a hurry reaches the tile or row a second time before the
+        // first PIN sheet has the focus: one sheet is enough.
+        if (!panels.isEmpty() && PinPanel.isSheet(v)
+                && PinPanel.isSheet(panels.get(panels.size() - 1))) {
+            return;
+        }
         stopMoving();
         // Stop the grid, and any panel underneath, from stealing D-pad focus.
         gridFocusable(false);

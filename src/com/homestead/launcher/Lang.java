@@ -26,7 +26,7 @@ import java.util.Locale;
 final class Lang {
 
     /** Prefs values, in the order Settings lists them; "" is the TV's language. */
-    static final String[] CODES = { "", "en", "fr", "de", "es", "zh-TW" };
+    static final String[] CODES = { "", "en", "fr", "de", "es", "pt-BR", "zh-TW" };
 
     private Lang() { }
 
@@ -65,6 +65,7 @@ final class Lang {
         if (code.equals("fr")) return "Français";
         if (code.equals("de")) return "Deutsch";
         if (code.equals("es")) return "Español";
+        if (code.equals("pt-BR") || code.equals("pt_BR") || code.equals("pt")) return "Português";
         return c.getString(R.string.lang_tv);
     }
 }

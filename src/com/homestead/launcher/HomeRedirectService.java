@@ -427,6 +427,12 @@ public class HomeRedirectService extends AccessibilityService {
         handler.postDelayed(pkgReload, Math.max(0L, at - now));
     }
 
+    /** For "dumpsys activity service": what the background decoder last did. */
+    @Override
+    protected void dump(java.io.FileDescriptor fd, java.io.PrintWriter w, String[] args) {
+        Backgrounds.dump(w);
+    }
+
     @Override
     protected void onServiceConnected() {
         super.onServiceConnected();

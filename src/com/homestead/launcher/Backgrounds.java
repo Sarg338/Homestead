@@ -417,8 +417,8 @@ final class Backgrounds {
                         }
                         photo = b;
                         photoKey = key;
-                        Log.i(TAG, "background photo " + (b == null ? "could not be read"
-                                : "loaded at " + b.getWidth() + "x" + b.getHeight()));
+                        note(b == null ? "could not be read"
+                                : "loaded at " + b.getWidth() + "x" + b.getHeight());
                         if (done != null) done.run();
                     }
                 });
@@ -426,8 +426,24 @@ final class Backgrounds {
         }, "homestead-photo").start();
     }
 
-    /** Scaled and centre-cropped to the screen, so nothing larger stays in memory. */
+    /**
+     * Scaled and centre-cropped to the screen, so nothing larger stays in memory. A centre
+     * crop fills the screen, so a result with an edge left unpainted went wrong on the way:
+     * it is decoded once more. A picture with see-through edges of its own fails the check
+     * both times and is kept as it is.
+     */
     private static Bitmap decode(Source f, int dw, int dh) {
+        boolean[] covered = { true };
+        Bitmap b = decodeOnce(f, dw, dh, covered);
+        if (b == null || covered[0]) return b;
+        note("left part of the screen unpainted, decoding it again");
+        Bitmap again = decodeOnce(f, dw, dh, covered);
+        if (again == null) return b;
+        b.recycle();
+        return again;
+    }
+
+    private static Bitmap decodeOnce(Source f, int dw, int dh, boolean[] covered) {
         java.io.InputStream in = null;
         try {
             if (f.tooBig()) return null;
@@ -438,20 +454,26 @@ final class Backgrounds {
             in.close();
             in = null;
             if (o.outWidth <= 0 || o.outHeight <= 0) return null;
+            int fileW = o.outWidth, fileH = o.outHeight;
             int sample = 1;
-            while (o.outWidth / (sample * 2) >= dw && o.outHeight / (sample * 2) >= dh) sample *= 2;
+            while (fileW / (sample * 2) >= dw && fileH / (sample * 2) >= dh) sample *= 2;
             o = new BitmapFactory.Options();
             o.inSampleSize = sample;
             in = f.open();
             Bitmap src = BitmapFactory.decodeStream(in, null, o);
             if (src == null) return null;
-            float s = Math.max((float) dw / src.getWidth(), (float) dh / src.getHeight());
+            int srcW = src.getWidth(), srcH = src.getHeight();
+            float s = Math.max((float) dw / srcW, (float) dh / srcH);
             Matrix m = new Matrix();
             m.setScale(s, s);
-            m.postTranslate((dw - src.getWidth() * s) / 2f, (dh - src.getHeight() * s) / 2f);
+            m.postTranslate((dw - srcW * s) / 2f, (dh - srcH * s) / 2f);
             Bitmap out = Bitmap.createBitmap(dw, dh, Bitmap.Config.ARGB_8888);
             new Canvas(out).drawBitmap(src, m, new Paint(Paint.FILTER_BITMAP_FLAG));
             src.recycle();
+            covered[0] = edgesPainted(out);
+            note("decoded: file " + fileW + "x" + fileH + ", sample " + sample + ", read "
+                    + srcW + "x" + srcH + ", screen " + dw + "x" + dh
+                    + (covered[0] ? ", edges painted" : ", EDGE UNPAINTED"));
             return out;
         } catch (Throwable t) {
             Log.w(TAG, "background photo failed: " + t);
@@ -459,6 +481,53 @@ final class Backgrounds {
         } finally {
             if (in != null) try { in.close(); } catch (Throwable ignored) { }
         }
+    }
+
+    /**
+     * The last few decodes, kept because the device's log holds well under a minute: a
+     * picture that looks wrong on screen can still be compared with what was decoded.
+     * Read with "dumpsys activity service" on HomeRedirectService.
+     */
+    private static final java.util.ArrayList<String> NOTES = new java.util.ArrayList<String>();
+
+    private static void note(String what) {
+        Log.i(TAG, "background photo " + what);
+        String at = new java.text.SimpleDateFormat("MM-dd HH:mm:ss", java.util.Locale.US)
+                .format(new java.util.Date());
+        synchronized (NOTES) {
+            if (NOTES.size() >= 8) NOTES.remove(0);
+            NOTES.add(at + " " + what);
+        }
+    }
+
+    /** The notes above, and the picture held now, checked again as it is at this moment. */
+    static void dump(java.io.PrintWriter w) {
+        synchronized (NOTES) {
+            for (int i = 0; i < NOTES.size(); i++) w.println("background photo " + NOTES.get(i));
+        }
+        Bitmap b = photo;
+        try {
+            w.println("background photo held now: " + (b == null ? "none"
+                    : b.isRecycled() ? "recycled"
+                    : b.getWidth() + "x" + b.getHeight()
+                            + (edgesPainted(b) ? ", edges painted" : ", EDGE UNPAINTED")));
+        } catch (Throwable t) {
+            w.println("background photo held now: " + t);
+        }
+    }
+
+    /** False if any of the points checked along the four edges was left see-through. */
+    private static boolean edgesPainted(Bitmap b) {
+        int w = b.getWidth(), h = b.getHeight();
+        if (w < 4 || h < 4) return true;
+        for (int i = 1; i <= 3; i++) {
+            int y = h * i / 4, x = w * i / 4;
+            if ((b.getPixel(0, y) >>> 24) == 0 || (b.getPixel(w - 1, y) >>> 24) == 0
+                    || (b.getPixel(x, 0) >>> 24) == 0 || (b.getPixel(x, h - 1) >>> 24) == 0) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** The photo under a black layer at the chosen dim. */

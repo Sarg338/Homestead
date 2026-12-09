@@ -66,7 +66,7 @@
   <string name="opt_design_classic">Klassisch</string>
   <string name="opt_design_dock">Dock</string>
   <string name="opt_dock_tiles">Kacheln im Dock</string>
-  <string name="opt_dock_tiles_help">Wie viele Kacheln das Dock fasst, von 2 bis 8. Je weniger, desto größer.</string>
+  <string name="opt_dock_tiles_help">Wie viele Kacheln das Dock fasst, von 1 bis 8. Je weniger, desto größer.</string>
 
   <!-- Einstellungen -->
   <string name="set_title">Einstellungen</string>

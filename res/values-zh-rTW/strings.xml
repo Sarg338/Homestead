@@ -66,7 +66,7 @@
   <string name="opt_design_classic">經典</string>
   <string name="opt_design_dock">快捷列</string>
   <string name="opt_dock_tiles">快捷列圖塊數</string>
-  <string name="opt_dock_tiles_help">快捷列可容納的圖塊數量，2 到 8 個。數量越少，圖塊越大。</string>
+  <string name="opt_dock_tiles_help">快捷列可容納的圖塊數量，1 到 8 個。數量越少，圖塊越大。</string>
 
   <!-- Settings -->
   <string name="set_title">設定</string>

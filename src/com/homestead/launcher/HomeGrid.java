@@ -82,7 +82,7 @@ public class HomeGrid implements SettingsPanel.Host {
 
     // The dock design (PR #27): the first TV apps on a translucent band at the bottom of the
     // first screen, one grid below it, a glow in the focused banner's colour, a springier focus.
-    /** The tallest a dock tile gets, with two or three in the dock; the tiles are 16:9. */
+    /** The tallest a dock tile gets, with up to three in the dock; the tiles are 16:9. */
     private static final int DOCK_MAX_H_DP = 160;
     /** Below this height the Live TV tile puts its icon beside its name, not above it. */
     private static final int DOCK_TIGHT_H_DP = 76;
@@ -1405,9 +1405,13 @@ public class HomeGrid implements SettingsPanel.Host {
         return h;
     }
 
-    /** Room at the band's ends for a focused tile's growth and its lifted shadow. */
+    /**
+     * Room at the band's ends for a focused tile's growth and its lifted shadow, and a little
+     * more: a focused end tile keeps clear of the band's edge, and at rest the tiles sit about
+     * as far from the band's ends as from its top and bottom.
+     */
     private int dockPadH(int widest) {
-        return Math.max(dp(DOCK_PAD_DP), Math.round(widest * (DOCK_FOCUS_SCALE - 1f) / 2f) + dp(2));
+        return Math.max(dp(DOCK_PAD_DP), Math.round(widest * (DOCK_FOCUS_SCALE - 1f) / 2f) + dp(6));
     }
 
     /** The translucent band and its title line; pinned to the bottom when pin is set. */
@@ -1431,6 +1435,16 @@ public class HomeGrid implements SettingsPanel.Host {
         int padH = dockPadH(liveTv != null ? featuredW : normalW);
         int padV = Math.round(h * (DOCK_FOCUS_SCALE - 1f) / 2f) + dp(DOCK_LIFT_DP) + dp(4);
         int bandH = h + 2 * padV;
+        // The band is as wide as its tiles and no wider, in the middle of the screen: the
+        // same room at both ends whichever end tile is focused, and no empty band beside a
+        // few tiles. The title line starts at the band's left end and stays within it.
+        int count = apps.size() + (liveTv != null ? 1 : 0);
+        int inner = ctx.getResources().getDisplayMetrics().widthPixels - 2 * dp(MARGIN_DP);
+        int bandW = Math.min(inner, 2 * padH + (liveTv != null ? featuredW : 0)
+                + apps.size() * normalW + (count - 1) * dp(GAP_DP));
+        int inset = (inner - bandW) / 2;
+        tlp.leftMargin = inset;
+        title.setMaxWidth(bandW);
 
         if (pin) {
             // Open space above the dock, so it sits at the bottom of the first screen.
@@ -1480,7 +1494,8 @@ public class HomeGrid implements SettingsPanel.Host {
         band.addView(hs, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                bandW, ViewGroup.LayoutParams.WRAP_CONTENT);
+        blp.leftMargin = inset;
         blp.bottomMargin = dp(DOCK_BOTTOM_DP);
         column.addView(band, blp);
     }

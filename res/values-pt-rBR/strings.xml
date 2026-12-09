@@ -66,7 +66,7 @@
   <string name="opt_design_classic">Clássico</string>
   <string name="opt_design_dock">Dock</string>
   <string name="opt_dock_tiles">Blocos no dock</string>
-  <string name="opt_dock_tiles_help">Quantos blocos cabem no dock, de 2 a 8. Com menos blocos, eles ficam maiores.</string>
+  <string name="opt_dock_tiles_help">Quantos blocos cabem no dock, de 1 a 8. Com menos blocos, eles ficam maiores.</string>
 
   <!-- Settings -->
   <string name="set_title">Configurações</string>

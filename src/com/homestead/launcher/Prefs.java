@@ -336,10 +336,10 @@ public final class Prefs {
     /** The dock layout is what the home screen draws: Dock chosen, with or without Simple mode. */
     public static boolean dockLayout(Context c) { return design(c) == DESIGN_DOCK; }
 
-    public static final int DOCK_TILES_MIN = 2, DOCK_TILES_MAX = 8;
+    public static final int DOCK_TILES_MIN = 1, DOCK_TILES_MAX = 8;
 
     /**
-     * How many tiles the dock holds, 2 to 8; 4 by default. Until 2.10 this was a size, small
+     * How many tiles the dock holds, 1 to 8; 4 by default. Until 2.10 this was a size, small
      * to extra large, which held 5, 4, 3 and 2 tiles: a size chosen then becomes that number.
      */
     public static int dockTiles(Context c) {

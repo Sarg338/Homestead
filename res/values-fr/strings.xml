@@ -63,7 +63,7 @@
   <string name="opt_design_classic">Classique</string>
   <string name="opt_design_dock">Dock</string>
   <string name="opt_dock_tiles">Tuiles dans le dock</string>
-  <string name="opt_dock_tiles_help">Le nombre de tuiles du dock, de 2 à 8. Moins il y en a, plus elles sont grandes.</string>
+  <string name="opt_dock_tiles_help">Le nombre de tuiles du dock, de 1 à 8. Moins il y en a, plus elles sont grandes.</string>
 
   <!-- Réglages -->
   <string name="set_title">Réglages</string>

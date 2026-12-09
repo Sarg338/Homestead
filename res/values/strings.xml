@@ -66,7 +66,7 @@
   <string name="opt_design_classic">Classic</string>
   <string name="opt_design_dock">Dock</string>
   <string name="opt_dock_tiles">Tiles in the dock</string>
-  <string name="opt_dock_tiles_help">How many tiles the dock holds, from 2 to 8. Fewer tiles are bigger.</string>
+  <string name="opt_dock_tiles_help">How many tiles the dock holds, from 1 to 8. Fewer tiles are bigger.</string>
 
   <!-- Settings -->
   <string name="set_title">Settings</string>

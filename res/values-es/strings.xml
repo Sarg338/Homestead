@@ -61,7 +61,7 @@
     <string name="opt_design_classic">Clásico</string>
     <string name="opt_design_dock">Dock</string>
     <string name="opt_dock_tiles">Mosaicos en el dock</string>
-    <string name="opt_dock_tiles_help">Cuántos mosaicos caben en el dock, de 2 a 8. Cuantos menos haya, más grandes serán.</string>
+    <string name="opt_dock_tiles_help">Cuántos mosaicos caben en el dock, de 1 a 8. Cuantos menos haya, más grandes serán.</string>
     <string name="set_title">Ajustes</string>
     <string name="set_home">Pantalla de inicio</string>
     <string name="set_bg">Fondo</string>

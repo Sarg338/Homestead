@@ -109,7 +109,10 @@ final class WeatherService {
 
     static State current(Context c) {
         SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        boolean valid = p.getBoolean("valid", false);
+        // A reading counts only for the place it was asked for: once the place is changed,
+        // the old one's weather is not shown as if it were the new one's.
+        boolean valid = p.getBoolean("valid", false)
+                && configKey(c).equals(p.getString("config", ""));
         double temp = Double.longBitsToDouble(p.getLong("temp", Double.doubleToLongBits(18.0)));
         int code = p.getInt("code", 0);
         boolean day = p.getBoolean("is_day", true);
@@ -150,7 +153,9 @@ final class WeatherService {
         final Context c = context.getApplicationContext();
         if (!force && !chosen(c)) return;
         if (!located(c)) {
-            if (current(c).valid) clear(c);
+            if (c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("valid", false)) {
+                clear(c);
+            }
             return;
         }
         if (busy) {
@@ -160,18 +165,27 @@ final class WeatherService {
         final SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         final long now = System.currentTimeMillis();
         final String cfg = configKey(c);
-        boolean sameCfg = cfg.equals(p.getString("config", ""));
-        if (!force && sameCfg) {
+        if (!force) {
+            // The last answer for this place is still good.
             long updated = p.getLong("updated", 0L);
-            if (p.getBoolean("valid", false) && now - updated >= 0 && now - updated < CACHE_MS) {
+            if (cfg.equals(p.getString("config", "")) && p.getBoolean("valid", false)
+                    && now - updated >= 0 && now - updated < CACHE_MS) {
                 return;
             }
+            // This place was asked for a moment ago. That holds whether or not it worked, and
+            // for a place just changed to as well: a city that cannot be found, or a TV that
+            // is offline, leaves no answer to wait on above, and everything that repaints
+            // the home screen comes through here, so without this each failure asked again
+            // at once, for as long as it kept failing.
             long attempt = p.getLong("attempt", 0L);
-            if (now - attempt >= 0 && now - attempt < RETRY_MS) return;
+            if (cfg.equals(p.getString("attempt_config", ""))
+                    && now - attempt >= 0 && now - attempt < RETRY_MS) {
+                return;
+            }
         }
         if (onDone != null) done.add(onDone);
         busy = true;
-        p.edit().putLong("attempt", now).apply();
+        p.edit().putLong("attempt", now).putString("attempt_config", cfg).apply();
 
         final boolean auto = Prefs.weatherAuto(c);
         final String city = Prefs.weatherCity(c).trim();

@@ -43,6 +43,7 @@ public final class Prefs {
     private static final String K_BING_MARKET = "bing_market";
     private static final String K_WEATHER_AUTO = "weather_auto";
     private static final String K_WEATHER_CITY = "weather_city";
+    private static final String K_WEATHER_ANY = "weather_any";
     private static final String K_PHOTO_DIM = "photo_dim";
     private static final String K_SHARED_PHOTO = "shared_photo_adopted";
     private static final String K_ADB = "adb_enabled";
@@ -542,9 +543,19 @@ public final class Prefs {
         sp(c).edit().putBoolean(K_WEATHER_AUTO, v).apply();
     }
 
-    /** The city typed for Live weather; empty when none. */
+    /** The city typed for the weather; empty when none. */
     public static String weatherCity(Context c) { return sp(c).getString(K_WEATHER_CITY, ""); }
     public static void setWeatherCity(Context c, String v) {
         sp(c).edit().putString(K_WEATHER_CITY, v == null ? "" : v.trim()).apply();
+    }
+
+    /**
+     * The weather label on every background, not only on Live weather (which always has
+     * it). Off until the user turns it on: with it off and another background chosen, the
+     * weather is not asked for at all.
+     */
+    public static boolean weatherAny(Context c) { return sp(c).getBoolean(K_WEATHER_ANY, false); }
+    public static void setWeatherAny(Context c, boolean v) {
+        sp(c).edit().putBoolean(K_WEATHER_ANY, v).apply();
     }
 }

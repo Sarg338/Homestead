@@ -32,7 +32,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Fetches current weather from Open-Meteo for the live weather background.
+ * Fetches current weather from Open-Meteo, for the live weather background and for the
+ * weather label on the home screen.
  * The place is the city the user typed. Only when the user has turned automatic location
  * on is geojs.io asked for the town of the internet address first, with the typed city
  * used when that fails. With neither, nothing is fetched and nothing leaves the TV.
@@ -102,7 +103,13 @@ final class WeatherService {
 
     private WeatherService() { }
 
+    /** Live weather is the background. */
     static boolean chosen(Context c) { return ID.equals(Prefs.backgroundId(c)); }
+    /**
+     * The weather is on the home screen: Live weather is the background, or the label is
+     * switched on for every background. Only then is the weather asked for unprompted.
+     */
+    static boolean shown(Context c) { return chosen(c) || Prefs.weatherAny(c); }
     static boolean busy() { return busy; }
     static String lastError() { return lastError; }
     static int version() { return version; }
@@ -151,7 +158,7 @@ final class WeatherService {
 
     static void refresh(Context context, boolean force, Runnable onDone) {
         final Context c = context.getApplicationContext();
-        if (!force && !chosen(c)) return;
+        if (!force && !shown(c)) return;
         if (!located(c)) {
             if (c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("valid", false)) {
                 clear(c);

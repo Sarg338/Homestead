@@ -808,7 +808,9 @@
   <string name="bg_anim_weather">Clima ao vivo</string>
   <string name="bg_anim_weather_help">Uma paisagem que acompanha o tempo lá fora: dia ou noite, chuva, neve, neblina e tempestades. O clima vem do Open-Meteo, para o lugar definido em Local do clima.</string>
   <string name="weather_location">Local do clima</string>
-  <string name="weather_location_help">O lugar que o Clima ao vivo mostra. Nada é consultado até você digitar uma cidade ou ativar a localização automática.</string>
+  <string name="weather_location_help">O lugar cujo clima é mostrado. Nada é consultado até você digitar uma cidade ou ativar a localização automática.</string>
+  <string name="weather_any">Clima em todos os fundos</string>
+  <string name="weather_any_help">Mostra o lugar, a temperatura e o clima no alto da tela inicial, seja qual for o fundo. O Clima ao vivo mostra essas informações de qualquer forma. O lugar é o definido em Local do clima.</string>
   <string name="weather_status">Clima agora</string>
   <string name="weather_status_help">Selecione para buscar o clima de novo agora.</string>
   <string name="weather_city">Cidade</string>

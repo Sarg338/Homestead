@@ -769,7 +769,9 @@
     <string name="bg_anim_weather">Tiempo en directo</string>
     <string name="bg_anim_weather_help">Un paisaje que sigue el tiempo que hace fuera: día o noche, lluvia, nieve, niebla y tormentas. El tiempo viene de Open-Meteo, para el lugar indicado en Ubicación del tiempo.</string>
     <string name="weather_location">Ubicación del tiempo</string>
-    <string name="weather_location_help">El lugar que muestra Tiempo en directo. No se consulta nada hasta que escribas una ciudad o actives la ubicación automática.</string>
+    <string name="weather_location_help">El lugar cuyo tiempo se muestra. No se consulta nada hasta que escribas una ciudad o actives la ubicación automática.</string>
+    <string name="weather_any">Tiempo en todos los fondos</string>
+    <string name="weather_any_help">Muestra el lugar, la temperatura y el tiempo en la parte superior de la pantalla de inicio, sea cual sea el fondo. Tiempo en directo los muestra en cualquier caso. El lugar es el indicado en Ubicación del tiempo.</string>
     <string name="weather_status">Tiempo actual</string>
     <string name="weather_status_help">Selecciona para volver a consultar el tiempo ahora.</string>
     <string name="weather_city">Ciudad</string>

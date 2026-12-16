@@ -808,7 +808,9 @@
   <string name="bg_anim_weather">即時天氣</string>
   <string name="bg_anim_weather_help">隨戶外天氣變化的風景：白天或夜晚、雨、雪、霧和雷雨。天氣資料來自 Open-Meteo，地點為「天氣地點」中設定的位置。</string>
   <string name="weather_location">天氣地點</string>
-  <string name="weather_location_help">即時天氣顯示的地點。在您輸入城市或開啟自動定位之前，不會查詢任何資料。</string>
+  <string name="weather_location_help">顯示其天氣的地點。在您輸入城市或開啟自動定位之前，不會查詢任何資料。</string>
+  <string name="weather_any">在所有背景上顯示天氣</string>
+  <string name="weather_any_help">無論使用哪種背景，都會在首頁螢幕頂端顯示地點、溫度和天氣。即時天氣一律會顯示這些資訊。地點為「天氣地點」中設定的位置。</string>
   <string name="weather_status">目前天氣</string>
   <string name="weather_status_help">選取即可立即重新取得天氣。</string>
   <string name="weather_city">城市</string>

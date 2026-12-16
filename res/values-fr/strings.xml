@@ -805,7 +805,9 @@
   <string name="bg_anim_weather">Météo en direct</string>
   <string name="bg_anim_weather_help">Un paysage qui suit la météo extérieure : jour ou nuit, pluie, neige, brouillard et orage. La météo vient d\'Open-Meteo, pour le lieu défini dans Localisation météo.</string>
   <string name="weather_location">Localisation météo</string>
-  <string name="weather_location_help">Le lieu affiché par Météo en direct. Rien n\'est recherché tant que vous n\'avez pas saisi une ville ou activé la localisation automatique.</string>
+  <string name="weather_location_help">Le lieu dont la météo est affichée. Rien n\'est recherché tant que vous n\'avez pas saisi une ville ou activé la localisation automatique.</string>
+  <string name="weather_any">Météo sur tous les fonds d\'écran</string>
+  <string name="weather_any_help">Affiche le lieu, la température et la météo en haut de l\'écran d\'accueil, quel que soit le fond d\'écran. Météo en direct les affiche dans tous les cas. Le lieu est celui défini dans Localisation météo.</string>
   <string name="weather_status">Météo actuelle</string>
   <string name="weather_status_help">Sélectionnez pour actualiser la météo maintenant.</string>
   <string name="weather_city">Ville</string>

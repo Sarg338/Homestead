@@ -67,6 +67,8 @@ they are under Settings → Home screen → Design, and Settings → Background.
   a city you type (day or night, rain, snow, fog, storms), with the place, temperature and
   condition at the top. Nothing is looked up until you set a city. Finding the place from
   your internet address instead is a separate switch that is off unless you turn it on.
+  **Weather on every background**, under Settings → Background, puts that place, temperature
+  and condition at the top with any other background too; it is off until you switch it on.
 - **Optional extras** on the Settings → Home screen page, all off until you switch them on: a
   greeting and the date at the top, non-TV apps as wide tiles, all apps in one row instead
   of TV apps and the rest apart, and Fire TV's own icons for Amazon Home, Settings and TV

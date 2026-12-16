@@ -808,7 +808,9 @@
   <string name="bg_anim_weather">Live weather</string>
   <string name="bg_anim_weather_help">A landscape that follows the weather outside: day or night, rain, snow, fog and storms. The weather comes from Open-Meteo, for the place set under Weather location.</string>
   <string name="weather_location">Weather location</string>
-  <string name="weather_location_help">The place Live weather shows. Nothing is looked up until you type a city or turn automatic location on.</string>
+  <string name="weather_location_help">The place whose weather is shown. Nothing is looked up until you type a city or turn automatic location on.</string>
+  <string name="weather_any">Weather on every background</string>
+  <string name="weather_any_help">Shows the place, the temperature and the weather at the top of the home screen, whatever the background. Live weather shows them either way. The place is the one set under Weather location.</string>
   <string name="weather_status">Current weather</string>
   <string name="weather_status_help">Select to fetch the weather again now.</string>
   <string name="weather_city">City</string>

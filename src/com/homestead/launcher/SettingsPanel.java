@@ -791,6 +791,39 @@ public final class SettingsPanel {
             }
         });
 
+        // The weather label on its own: Live weather always has it, this puts it on every
+        // other background too.
+        final Panel.Row wany = p.addRow(c.getString(R.string.weather_any),
+                c.getString(Prefs.weatherAny(c) ? R.string.v_on : R.string.v_off), null)
+                .asSwitch();
+        wany.setHelp(c.getString(R.string.weather_any_help));
+        wany.cell.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                boolean next = !Prefs.weatherAny(c);
+                Prefs.setWeatherAny(c, next);
+                wany.setValue(c.getString(next ? R.string.v_on : R.string.v_off));
+                // Shown nowhere any more: forget the last reading, so that switching this
+                // on again some other day does not start with that day's weather.
+                if (!next && !WeatherService.chosen(c)) WeatherService.clear(c);
+                if (next) {
+                    // Switching it on is asking for the weather now, not in half an hour.
+                    WeatherService.refresh(c, true, new Runnable() {
+                        public void run() {
+                            mark.run();
+                            host.rebuildGrid();
+                            changed.run();
+                        }
+                    });
+                }
+                host.rebuildGrid();
+                changed.run();
+                // Nothing to show the weather for yet: ask for the place right away.
+                if (next && !WeatherService.located(c)) {
+                    host.showPanel(buildWeatherLocation(c, host, wloc, mark, changed));
+                }
+            }
+        });
+
         p.addRow(c.getString(R.string.set_back), "", new Runnable() {
             public void run() { host.closePanel(); }
         });

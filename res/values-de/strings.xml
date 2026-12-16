@@ -808,7 +808,9 @@
   <string name="bg_anim_weather">Live-Wetter</string>
   <string name="bg_anim_weather_help">Eine Landschaft, die dem Wetter draußen folgt: Tag oder Nacht, Regen, Schnee, Nebel und Gewitter. Das Wetter kommt von Open-Meteo, für den unter Wetterort festgelegten Ort.</string>
   <string name="weather_location">Wetterort</string>
-  <string name="weather_location_help">Der Ort, den Live-Wetter zeigt. Es wird nichts abgefragt, bis Sie eine Stadt eingeben oder den automatischen Standort einschalten.</string>
+  <string name="weather_location_help">Der Ort, dessen Wetter gezeigt wird. Es wird nichts abgefragt, bis Sie eine Stadt eingeben oder den automatischen Standort einschalten.</string>
+  <string name="weather_any">Wetter auf jedem Hintergrund</string>
+  <string name="weather_any_help">Zeigt Ort, Temperatur und Wetter oben auf dem Startbildschirm, egal welcher Hintergrund gewählt ist. Live-Wetter zeigt sie in jedem Fall. Der Ort ist der unter Wetterort festgelegte.</string>
   <string name="weather_status">Aktuelles Wetter</string>
   <string name="weather_status_help">Auswählen, um das Wetter jetzt neu abzurufen.</string>
   <string name="weather_city">Stadt</string>

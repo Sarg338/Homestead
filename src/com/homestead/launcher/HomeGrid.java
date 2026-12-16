@@ -369,6 +369,8 @@ public class HomeGrid implements SettingsPanel.Host {
         weatherBadge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         weatherBadge.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         weatherBadge.setPadding(dp(14), dp(6), dp(14), dp(6));
+        weatherBadge.setSingleLine(true);
+        weatherBadge.setEllipsize(TextUtils.TruncateAt.END);
         weatherBadge.setVisibility(View.GONE);
         GradientDrawable wbg = new GradientDrawable();
         wbg.setColor(0x780A101C);
@@ -381,6 +383,16 @@ public class HomeGrid implements SettingsPanel.Host {
                 Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         wlp.topMargin = dp(10);
         root.addView(weatherBadge, wlp);
+        // The label's room is what the bar leaves free, and both change: the label with the
+        // weather, the bar with the clock, the language and its pills.
+        View.OnLayoutChangeListener fit = new View.OnLayoutChangeListener() {
+            public void onLayoutChange(View v, int l, int t, int r, int b,
+                    int l0, int t0, int r0, int b0) {
+                fitBadge();
+            }
+        };
+        topBar.addOnLayoutChangeListener(fit);
+        weatherBadge.addOnLayoutChangeListener(fit);
 
         head = new LinearLayout(c);
         head.setOrientation(LinearLayout.VERTICAL);
@@ -410,8 +422,14 @@ public class HomeGrid implements SettingsPanel.Host {
     private Backgrounds.Preset look;
     /** What is painted now, so an unchanged setting costs only a file stat. */
     private String painted;
-    /** Live weather: the place, temperature and condition, top centre. */
+    /** The weather label: the place, temperature and condition, top centre. */
     private TextView weatherBadge;
+    /** What the weather label says in full; null while there is no weather to show. */
+    private String paintedBadge;
+    /** The same without the place, for a bar that leaves little room. */
+    private String badgeBrief;
+    /** The width the weather label may take, as last given to it. */
+    private int badgeRoom = -1;
 
     /**
      * Read the background setting and repaint what depends on it. Cheap; no rebuild. A
@@ -430,18 +448,31 @@ public class HomeGrid implements SettingsPanel.Host {
         String id = Backgrounds.currentId(ctx);
         boolean animated = Backgrounds.isAnimated(id);
         if (!animated) AnimatedBackgroundDrawable.drop();
-        String badge = null;
+        // The weather label goes with Live weather, and with any other background once it
+        // is switched on. It is kept apart from the background's own state, so new weather
+        // or a change of language rewrites the label without repainting the picture.
+        String badge = null, brief = null;
+        if (WeatherService.shown(ctx)) {
+            WeatherService.State now = WeatherService.current(ctx);
+            if (now.valid) {
+                brief = WeatherService.tempLabel(now.tempC) + "  •  "
+                        + ctx.getString(WeatherService.conditionLabelRes(now.weatherCode));
+                badge = (now.city.isEmpty() ? "" : now.city + "  •  ") + brief;
+            }
+        }
+        if (!java.util.Objects.equals(badge, paintedBadge)) {
+            paintedBadge = badge;
+            badgeBrief = brief;
+            // Written as it fitted last time, so new weather does not show the long form for
+            // a moment where only the short one has room.
+            String fit = badgeRoom > 0 ? badgeFor(badgeRoom) : badge;
+            weatherBadge.setText(fit != null ? fit : badge != null ? badge : "");
+            placeBadge();
+        }
         if (animated) {
             Backgrounds.drop();
-            int version = WeatherService.version();
-            WeatherService.State now = WeatherService.current(ctx);
-            if (WeatherService.ID.equals(id) && now.valid) {
-                badge = (now.city.isEmpty() ? "" : now.city + "  •  ")
-                        + WeatherService.tempLabel(now.tempC) + "  •  "
-                        + ctx.getString(WeatherService.conditionLabelRes(now.weatherCode));
-            }
-            // The label is part of the state, so a change of language repaints it.
-            state = "anim|" + id + "|" + version + "|" + badge;
+            // New weather can mean another landscape, so its version is part of the state.
+            state = "anim|" + id + "|" + WeatherService.version();
         } else if (Backgrounds.isLandscape(id)) {
             // A shipped landscape: read from the assets, cached and dimmed like the photo.
             String file = Backgrounds.landscapeFile(ctx, id);
@@ -478,15 +509,8 @@ public class HomeGrid implements SettingsPanel.Host {
         // The glow belongs to the colour presets; over a picture it only tints it.
         if (dock) setGlow(focusedAccent);
         if (animated) {
-            if (badge != null) {
-                weatherBadge.setText(badge);
-                weatherBadge.setVisibility(View.VISIBLE);
-            } else {
-                weatherBadge.setVisibility(View.GONE);
-            }
             root.setBackground(Backgrounds.animatedDrawable(ctx, id));
         } else {
-            weatherBadge.setVisibility(View.GONE);
             root.setBackground(photo != null ? Backgrounds.photoDrawable(ctx, photo)
                     : Backgrounds.drawable(p));
         }
@@ -508,6 +532,64 @@ public class HomeGrid implements SettingsPanel.Host {
         for (View cell : cellsByKey.values()) style(cell, cell == focusedCell);
     }
 
+    /**
+     * Show the weather label, unless the bar's top line is naming a tile: both sit in the
+     * middle of the top there, and the name of what is selected matters more. The label is
+     * back as soon as that line is empty again.
+     */
+    private void placeBadge() {
+        if (weatherBadge == null) return;
+        boolean named = topTitle != null && topTitle == barSpacer && topTitle.length() > 0;
+        weatherBadge.setVisibility(paintedBadge != null && !named ? View.VISIBLE : View.GONE);
+    }
+
+    /** The weather label that fits a width: in full, else without the place, else null. */
+    private String badgeFor(int room) {
+        if (paintedBadge == null) return null;
+        float edges = weatherBadge.getPaddingLeft() + weatherBadge.getPaddingRight() + 1f;
+        android.text.TextPaint paint = weatherBadge.getPaint();
+        if (paint.measureText(paintedBadge) + edges <= room) return paintedBadge;
+        if (badgeBrief != null && paint.measureText(badgeBrief) + edges <= room) return badgeBrief;
+        return null;
+    }
+
+    /**
+     * Keep the weather label clear of the bar. It sits in the middle of the screen, where
+     * the bar is free between the clock at one end and the pills (or the plain layout's
+     * clock) at the other. A long place name or a bar with more on it can leave too little
+     * room there. The label then moves aside as far as it must; if the free part is narrower
+     * than the label, the place goes and the weather stays; and if even that does not fit,
+     * nothing is shown rather than a few letters of it.
+     */
+    private void fitBadge() {
+        if (weatherBadge == null || topBar == null || barSpacer == null) return;
+        if (weatherBadge.getVisibility() != View.VISIBLE || barSpacer.getParent() != topBar) return;
+        if (paintedBadge == null) return;
+        int left = topBar.getLeft() + barSpacer.getLeft();
+        int right = topBar.getLeft() + barSpacer.getRight();
+        final int room = right - left;
+        if (room <= 0) return;
+        final String want = badgeFor(room);
+        weatherBadge.setAlpha(want != null ? 1f : 0f);
+        final boolean retext = want != null && !want.contentEquals(weatherBadge.getText());
+        if (room != badgeRoom || retext) {
+            badgeRoom = room;
+            // Not during this layout pass: either change asks for another one, which comes
+            // back here to place the label at its new width.
+            weatherBadge.post(new Runnable() {
+                public void run() {
+                    weatherBadge.setMaxWidth(room);
+                    if (retext) weatherBadge.setText(want);
+                }
+            });
+        }
+        int x = weatherBadge.getLeft(), w = weatherBadge.getWidth();
+        float shift = 0f;
+        if (x + w > right) shift = right - (x + w);
+        if (x + shift < left) shift = left - x;
+        weatherBadge.setTranslationX(shift);
+    }
+
     /** Header and clock colour; on a photo, a soft shadow keeps them readable. */
     private void paintText(TextView t) {
         t.setTextColor(look.text);
@@ -520,13 +602,13 @@ public class HomeGrid implements SettingsPanel.Host {
     // ---------------------------------------------------------------- public API
 
     /**
-     * Once a minute while the home screen is in front. Live weather asks again here, so a
-     * home screen left open follows rain starting or night falling; the weather service
-     * itself holds that to one request every half hour.
+     * Once a minute while the home screen is in front. The weather is asked for again here
+     * while it is shown, so a home screen left open follows rain starting or night falling;
+     * the weather service itself holds that to one request every half hour.
      */
     public void minuteTick() {
         updateClock();
-        if (WeatherService.chosen(ctx)) {
+        if (WeatherService.shown(ctx)) {
             WeatherService.refresh(ctx, false, new Runnable() {
                 public void run() { applyBackground(); }
             });
@@ -1643,6 +1725,8 @@ public class HomeGrid implements SettingsPanel.Host {
         barSpacer = spacer;
         topTitle = spacer;
         barRule = null;
+        // A new top line names nothing yet, so the weather label is free to show.
+        placeBadge();
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         slp.leftMargin = dp(16);
@@ -2444,6 +2528,7 @@ public class HomeGrid implements SettingsPanel.Host {
         }
         // A grid tile named in the bar: the dock's own line would name another app.
         if (dock && slot == topTitle && dockTitle != null) dockTitle.setText("");
+        placeBadge();
     }
 
     /** Swallow the given D-pad keys on a cell, for the bar's edges and its Up. */
